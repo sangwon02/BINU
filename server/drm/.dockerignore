@@ -1,0 +1,12 @@
+.env
+renderer.env
+.venv
+data
+__pycache__
+**/__pycache__
+.pytest_cache
+.ruff_cache
+tests
+examples
+*.bdrm
+*.binu

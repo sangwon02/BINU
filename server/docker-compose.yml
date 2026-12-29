@@ -1,0 +1,185 @@
+# 로컬 개발 / 단일 서버 실행용 Compose. BINU ↔ DRM 은 비공개 Docker 네트워크로 연결.
+#
+#  • 운영 권장: DB 는 관리형 PostgreSQL 을 쓰고 아래 db 서비스는 끕니다.
+#      → .env 의 DATABASE_URL 을 그 DB 주소로 지정하고
+#        `docker compose up server` 만 실행 (db 서비스 미기동).
+#  • 로컬 테스트: 아래 db(Postgres) 를 같이 띄워 한 번에 확인.
+#      → `docker compose --profile local up`
+
+services:
+  server:
+    build: .
+    ports:
+      - "5000:5000"
+    env_file:
+      - .env
+    environment:
+      BINU_DRM_BASE_URL: http://drm-gateway:8080
+      # 동시에 메모리에 올려 DRM 으로 중계할 업로드 수(1건 최대 약 50MB). 넘치면 대기.
+      BINU_DRM_MAX_RELAYS: ${BINU_DRM_MAX_RELAYS:-16}
+    restart: unless-stopped
+    networks: [default, drm_api]
+    # 미디어/프로필 영속화: local 백엔드(BINU_MEDIA_ROOT=./var/media)와 uploads 는
+    # 컨테이너 쓰기레이어에 저장돼 재생성/재배포 때마다 소실된다. 명명 볼륨으로 보존.
+    # (S3 백엔드(BINU_MEDIA_BACKEND=s3)로 전환하면 media 볼륨은 미사용.)
+    # FCM 서비스계정 JSON 을 파일 경로로 줄 때(.env 의
+    # GOOGLE_APPLICATION_CREDENTIALS=/app/secrets/firebase-sa.json) 필요한 bind mount.
+    # 호스트의 ./secrets 는 git 에도 이미지에도 들어가지 않는다
+    # (.dockerignore 의 `secrets/`).
+    # 파일이 없어도 컨테이너는 뜬다 — push.py 가 경로 부재를 허용하고,
+    # FIREBASE_SERVICE_ACCOUNT_JSON(한 줄 방식)을 쓰면 이 디렉터리는 비어 있어도 된다.
+    volumes:
+      - media:/app/var
+      - uploads:/app/uploads
+      - ./secrets:/app/secrets:ro
+    # 로컬 db 프로필을 쓸 때만 db 를 기다림 (외부 DB 사용 시 무시됨)
+    depends_on:
+      db:
+        condition: service_healthy
+        required: false
+      drm-gateway:
+        condition: service_started
+
+  drm-api:
+    build: ./drm
+    image: binu-drm:local
+    env_file:
+      - ./drm/.env
+      - ./drm/renderer.env
+    environment:
+      DRM_DATA_DIR: /data
+      DRM_RENDERER_URL: http://drm-renderer:8001
+      BINU_BASE_URL: http://server:5000
+      DRM_PUBLIC_URL: http://drm-gateway:8080
+      DRM_ALLOW_HTTP: "1"
+      # API/렌더러가 같은 제한을 쓰도록 server/.env 값을 공유한다.
+      DRM_MAX_UPLOAD_MB: ${DRM_MAX_UPLOAD_MB:-25}
+      DRM_CONVERT_TIMEOUT: ${DRM_CONVERT_TIMEOUT:-60}
+      DRM_QUEUE_TIMEOUT: ${DRM_QUEUE_TIMEOUT:-30}
+      DRM_CONVERT_QUEUE_TIMEOUT: ${DRM_CONVERT_QUEUE_TIMEOUT:-90}
+      # 뷰어 한도. 동시 작업 수는 따로 세지 않는다 — BINU 중계(BINU_DRM_MAX_RELAYS)가
+      # 동시 업로드를, 렌더러가 무거운 작업을 이미 제한한다. README "동시 사용 한도".
+      # 여기 environment 가 drm/.env 보다 우선하므로 조정은 server/.env 에서 한다.
+      DRM_MAX_VIEWERS: ${DRM_MAX_VIEWERS:-1000}
+      DRM_MAX_VIEWERS_PER_USER: ${DRM_MAX_VIEWERS_PER_USER:-3}
+    tmpfs:
+      # 작업 1건이 최대 약 125MB(.binu 50MB + 복호화본 50MB + 미리보기 25MB)를 쓴다.
+      # 보통 파일은 수 MB 라 1.5GB 면 BINU 중계 16건이 모두 차도 넉넉하다. 최대 크기
+      # 파일이 12건 넘게 동시에 몰릴 때만 꽉 찬다(넘치면 그 요청만 실패).
+      - /data:rw,noexec,nosuid,size=${DRM_API_DATA_TMPFS:-1536m},uid=10001,gid=10001,mode=0700
+      - /tmp:rw,noexec,nosuid,size=32m,uid=10001,gid=10001,mode=0700
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    # tmpfs 사용량도 이 한도에 잡힌다: tmpfs 1568MB + 프로세스 약 300MB.
+    mem_limit: ${DRM_API_MEMORY:-2g}
+    memswap_limit: ${DRM_API_MEMORY:-2g}
+    cpus: 1.0
+    pids_limit: 128
+    init: true
+    restart: unless-stopped
+    logging:
+      options: {max-size: "10m", max-file: "3"}
+    networks: [drm_api, drm_rendering]
+    depends_on:
+      drm-renderer:
+        condition: service_healthy
+    healthcheck:
+      test: [CMD, python, -c, "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/healthz', timeout=2)"]
+      interval: 20s
+      timeout: 3s
+      start_period: 10s
+      retries: 3
+
+  drm-renderer:
+    build: ./drm
+    image: binu-drm:local
+    # 렌더러에는 BINU 인증 설정·DRM master key·/data 볼륨을 전달하지 않는다.
+    env_file:
+      - ./drm/renderer.env
+    environment:
+      DRM_DATA_DIR: /work
+      DRM_MAX_UPLOAD_MB: ${DRM_MAX_UPLOAD_MB:-25}
+      DRM_CONVERT_TIMEOUT: ${DRM_CONVERT_TIMEOUT:-60}
+      DRM_QUEUE_TIMEOUT: ${DRM_QUEUE_TIMEOUT:-30}
+      DRM_CONVERT_QUEUE_TIMEOUT: ${DRM_CONVERT_QUEUE_TIMEOUT:-90}
+      # 페이지 그리기와 Office→PDF 변환은 따로 센다 — 변환이 1분 걸려도 열람은 막지 않는다.
+      DRM_RENDER_SLOTS: ${DRM_RENDER_SLOTS:-8}
+      DRM_CONVERT_SLOTS: ${DRM_CONVERT_SLOTS:-4}
+      DRM_SOFFICE: /usr/bin/soffice
+    command: [uvicorn, binu_drm.renderer:app, --host, 0.0.0.0, --port, "8001", --workers, "1", --limit-concurrency, "32", --no-access-log, --no-proxy-headers]
+    tmpfs:
+      - /work:rw,noexec,nosuid,size=${DRM_RENDERER_WORK_TMPFS:-768m},uid=10001,gid=10001,mode=0700
+      - /tmp:rw,noexec,nosuid,size=32m,uid=10001,gid=10001,mode=0700
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    # 페이지 작업 약 150MB × 8 + LibreOffice 약 500MB × 4 + tmpfs + uvicorn.
+    mem_limit: ${DRM_RENDERER_MEMORY:-4g}
+    memswap_limit: ${DRM_RENDERER_MEMORY:-4g}
+    # 4코어 중 3개까지. 나머지 1개는 채팅 서버와 DRM API 몫으로 남긴다.
+    # 자리 수는 CPU 1코어당 그리기 약 2.7 · 변환 약 1.3 으로 맞춘다(2코어 측정 기준).
+    cpus: ${DRM_RENDERER_CPUS:-3.0}
+    # LibreOffice 1개가 스레드 수십 개를 쓴다(pids 는 스레드까지 센다).
+    pids_limit: 512
+    init: true
+    restart: unless-stopped
+    logging:
+      options: {max-size: "10m", max-file: "3"}
+    networks: [drm_rendering]
+    healthcheck:
+      test: [CMD, python, -c, "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8001/healthz', timeout=2)"]
+      interval: 20s
+      timeout: 3s
+      start_period: 10s
+      retries: 3
+
+  drm-gateway:
+    image: nginx:1.28-alpine
+    entrypoint: [nginx, -g, "daemon off;"]
+    user: "10001:10001"
+    # 호스트 포트 미게시: BINU 컨테이너만 drm_api 네트워크에서 접근한다.
+    volumes:
+      - ./drm/nginx.conf:/etc/nginx/nginx.conf:ro
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=16m,uid=10001,gid=10001,mode=0700
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    mem_limit: 64m
+    memswap_limit: 64m
+    pids_limit: 32
+    restart: unless-stopped
+    networks: [drm_api]
+    depends_on:
+      drm-api:
+        condition: service_healthy
+        restart: true
+
+  db:
+    image: postgres:16
+    profiles: ["local"]   # 기본 up 에서는 제외, --profile local 일 때만 기동
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: klavdb
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  pgdata:
+  media:
+  uploads:
+
+networks:
+  drm_api:
+    internal: true
+  drm_rendering:
+    internal: true

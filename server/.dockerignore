@@ -1,0 +1,31 @@
+# 빌드 컨텍스트에서 제외 (이미지 용량·빌드 속도·비밀 유출 방지)
+
+# 비밀·환경
+.env
+.env.*
+!.env.example
+# FCM 서비스계정 JSON 등. Dockerfile 의 `COPY . .` 가 이미지 레이어에 키를 구워
+# 버리지 않도록 반드시 제외한다 — 런타임에는 docker-compose 의
+# `./secrets:/app/secrets:ro` bind mount 로 들어간다.
+secrets/
+drm/
+
+# 가상환경 / 캐시
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+*.egg-info/
+
+# 로컬 데이터 (컨테이너에서 새로 생성/마운트)
+var/
+uploads/
+
+# 개발 부산물
+.git/
+.gitignore
+*.md
+!README.md
+sample_test.docx
