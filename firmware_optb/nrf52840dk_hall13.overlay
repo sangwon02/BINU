@@ -1,0 +1,61 @@
+/*
+ * nRF52840 DK · 홀센서를 P0.13 에 배선한 브링업 보드용 오버레이
+ * ===========================================================================
+ *
+ * 사용:
+ *   .\build.ps1 -DkHall13
+ *
+ * 왜 별도 오버레이인가 — 기본 nrf52840dk_nrf52840.overlay 는 홀센서를 P0.3 으로
+ * 잡는다.  BT840F PCB 는 HALL_IN 이 P0.13 이라, DK 로 미리 검증할 때 센서를
+ * P0.13 에 달아 두면 두 보드가 같은 핀을 쓰게 되어 PCB 이미지와 동작이 1:1 로
+ * 대응한다.  대신 DK 에서 P0.13 은 LED1 이라 아래 두 가지를 반드시 처리해야 한다.
+ *
+ *   1) /leds/led_0 (P0.13) 비활성화
+ *      led_indicator.c 가 led0 alias 를 GPIO_OUTPUT 으로 잡는데, 그대로 두면
+ *      nRF 출력 드라이버가 홀센서(DRV5032FA, push-pull)의 출력과 맞물려 서로를
+ *      구동한다.  노드를 죽여서 아무도 P0.13 을 출력으로 잡지 못하게 한다.
+ *
+ *   2) led0/led1 alias 를 LED2·LED3 으로 옮김
+ *      상태 표시를 잃지 않으면서 P0.13 만 비켜간다.
+ *        led0 (advertising 점멸) -> LED2 = P0.14
+ *        led1 (connected)        -> LED3 = P0.15
+ *
+ * 참고 — DK 의 LED 회로는 VDD → 저항 → LED → GPIO 라서, 홀센서가 P0.13 을 LOW 로
+ * 당기면 LED1 이 그대로 켜진다.  펌웨어가 관여하지 않아도 자석 유무가 눈에 보이는
+ * 공짜 표시기가 되므로 그대로 둔다.
+ *
+ * 홀센서 배선 (DRV5032FA 기준):
+ *   VCC -> DK VDD (3.3V)   /   GND -> DK GND   /   OUT -> P0.13
+ *   자석 부착 시 OUT = LOW  (= logical 1, ACTIVE_LOW)
+ */
+
+/ {
+    aliases {
+        hall-sensor = &hall_input;
+
+        /* P0.13 을 피해 상태 LED 를 LED2/LED3 으로. */
+        led0 = &led1;
+        led1 = &led2;
+    };
+
+    hall_keys {
+        compatible = "gpio-keys";
+        hall_input: hall_input {
+            /* 풀업 없음 — DRV5032FA push-pull 이 핀을 항상 직접 구동한다.
+             * PCB(binu_pcb.overlay) 와 동일한 전제라 코드 경로가 갈리지 않는다. */
+            gpios = <&gpio0 13 GPIO_ACTIVE_LOW>;
+            label = "DRV5032FA Hall Sensor (DK P0.13)";
+        };
+    };
+};
+
+/* DK 의 LED1 = P0.13 = 홀센서 입력.  아무도 출력으로 잡지 못하게 죽인다. */
+&led0 {
+    status = "disabled";
+};
+
+/* hall 핀(P0.13, bit13=0x2000)의 edge 인터럽트를 GPIOTE 이벤트 모드 대신
+ * 저전력 SENSE 회로로 처리 — System OFF wake 와 같은 메커니즘. */
+&gpio0 {
+    sense-edge-mask = <0x2000>;
+};

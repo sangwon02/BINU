@@ -1,0 +1,176 @@
+#include <zephyr/dt-bindings/adc/adc.h>
+#include <zephyr/dt-bindings/adc/nrf-adc.h>
+
+/*
+ * BINU3-Lite-v2 — OOB PoC BT840F PCB (Ø40mm) overlay
+ * ===========================================================================
+ *
+ * 사용:
+ *   west build -b nrf52840dk_nrf52840 -d build_pcb -- \
+ *       -DDTC_OVERLAY_FILE="binu_pcb.overlay" \
+ *       -DBINU3_MODULE_BOARD=A
+ *
+ *   (보드 B 펌웨어:  -DBINU3_MODULE_BOARD=B)
+ *
+ * 베이스 보드 정의는 nrf52840dk_nrf52840 그대로 사용 (SoC 동일 = nRF52840).
+ * 이 overlay 가 DK 의 LED/button alias 를 BT840F PCB 의 실제 핀으로 교체.
+ *
+ * ===========================================================================
+ * 회로도 / datasheet 근거
+ * ===========================================================================
+ *
+ *   회로도: OOB_POC_BT840F_SCH_260523.pdf
+ *   BT840F datasheet: Fanstel-BT840F-datasheet.pdf (Ver 0.91 Nov. 2017) p.12
+ *
+ *   BT840F pin#  | nRF52840 GPIO  | 회로도 라벨    | 용도
+ *   -------------+----------------+----------------+--------------------
+ *   Pin 3        | P0.00          | XL1            | 32.768kHz crystal (Y1)
+ *   Pin 4        | P0.01          | XL2            | 32.768kHz crystal (Y1)
+ *   Pin 9        | VDD            | VDD/VBAT_3V    | CR2032 → 3V
+ *   Pin 10       | VSS            | GND            | GND
+ *   Pin 13       | P0.13          | HALL_IN        | TMAG5231A2D OUT
+ *   Pin 14       | P0.18/nRESET   | RESET          | SWD nRESET
+ *   Pin 15       | SWDCLK         | SWDCLK         | SWD clock
+ *   Pin 16       | SWDIO          | SWDIO          | SWD data
+ *
+ *   PCB 에 LED 없음 → led0/led1 alias 는 사용 안 하는 GPIO (P0.02, P0.03) 로
+ *   매핑해서 빌드만 통과. 실제 advertise/connect 상태는 RTT 로그로 확인.
+ *
+ *   PCB 에 BUTTON 없음 → factory reset (binu3_binding_clear) 트리거 경로 없음.
+ *   양산 PCB v2 에서 BUTTON1 추가 권장 (SECURITY.md §3 H-2 참조).
+ */
+
+/ {
+    aliases {
+        /* TMAG5231A2D OUT → BT840F Pin 13 (P0.13). active-high · 풀 없음(push-pull).
+         * 자석 부착 시 GPIO HIGH = logical 1 (active). */
+        hall-sensor = &hall_input;
+
+        /* DK 보드 정의의 LED alias 를 PCB 의 NC 핀으로 override.
+         * led_indicator.c 가 led0/led1 alias 없으면 컴파일 에러 (#error)
+         * 발생하므로 dummy 매핑 필수. 실제 LED 출력은 무의미. */
+        led0 = &dummy_led_adv;
+        led1 = &dummy_led_conn;
+    };
+
+    /* TMAG5231A2D — push-pull, omnipolar **active-high**: magnet present = HIGH, absent = LOW.
+     * (같은 계열의 A1C·B1D·C1D 는 active-low 이니 부품을 바꾸면 이 플래그부터 확인.)
+     * GPIO_ACTIVE_HIGH 로 읽으므로 gpio_pin_get_dt() 결과: 자석 부착=1, 분리=0.
+     * System OFF wake 레벨(SENSE_HIGH)도 hall_sensor.c 가 이 플래그에서 유도한다. */
+    hall_keys {
+        compatible = "gpio-keys";
+        hall_input: hall_input {
+            /* 풀 없음 — push-pull 이라 OUT 이 핀을 항상 직접 구동한다.
+             * 내부 풀업(≈13kΩ)을 켜면 자석이 없는 동안(LOW · System OFF 내내) 3V→13kΩ→GND
+             * 로 ~230µA 가 상시 흘러 CR2032(220mAh)를 한 달여 만에 비운다.  풀다운이면 반대로
+             * 자석이 붙어 있는 동안 샌다. */
+            gpios = <&gpio0 13 GPIO_ACTIVE_HIGH>;
+            label = "TMAG5231A2D Hall Sensor";
+        };
+    };
+
+    /* PCB 에 LED 가 없지만 led_indicator.c 의 빌드 통과를 위해 dummy 핀 사용.
+     * P0.02 / P0.03 = BT840F Pin 5, 6 (회로도에서 NC).
+     * GPIO_ACTIVE_HIGH 로 설정해서 실제 출력해도 NC pin 이라 외부 영향 0. */
+    dummy_leds {
+        compatible = "gpio-leds";
+        dummy_led_adv: led_0 {
+            gpios = <&gpio0 2 GPIO_ACTIVE_HIGH>;
+            label = "dummy adv LED (NC, P0.02)";
+        };
+        dummy_led_conn: led_1 {
+            gpios = <&gpio0 3 GPIO_ACTIVE_HIGH>;
+            label = "dummy conn LED (NC, P0.03)";
+        };
+    };
+};
+
+/* 클럭 컨트롤러 활성.  저주파 클럭은 외부 32.768kHz 크리스탈(Y1 · ABS07)이다 — Pin 3
+ * (P0.00/XL1), Pin 4 (P0.01/XL2).  소스 선택은 devicetree 가 아니라 Kconfig 다
+ * (pcb.conf 의 CONFIG_CLOCK_CONTROL_NRF_K32SRC_XTAL). */
+&clock {
+    status = "okay";
+};
+
+/* DK 보드 정의의 LED1 은 P0.13 — 이 PCB 에서는 바로 HALL_IN 이다.
+ * 위 aliases 가 led0/led1 을 dummy 로 돌려놨지만, 노드 자체를 죽여 두지 않으면
+ * alias 를 안 거치는 코드 경로(mcuboot-led0 등)가 P0.13 을 GPIO_OUTPUT 으로 잡아
+ * 홀센서(TMAG5231A2D)의 push-pull 출력과 맞물려 서로를 구동하게 된다.  명시적으로 비활성화. */
+&led0 {
+    status = "disabled";
+};
+
+/* hall 핀(P0.13, bit13=0x2000)의 edge 인터럽트를 GPIOTE 이벤트 모드(고속, 상시
+ * 10~20µA) 대신 SENSE 회로(저전력 · System OFF wake 와 동일 메커니즘)로 처리.
+ * GPIOTE 이벤트 모드는 상시 전류도 크고, 이 펌웨어가 폴링 스레드를 백업으로
+ * 달아둘 만큼 stuck 이 잦았던 경로다. */
+&gpio0 {
+    sense-edge-mask = <0x2000>;
+};
+
+/* 이 PCB 엔 QSPI 플래시가 없다 — DK 보드 정의가 들고 있는 MX25R64 를 그대로 물려받아
+ * 매 부팅 `qspi_nor: JEDEC id [ff ff ff]` 로 실패한다.  실패로 끝나는 게 아니라,
+ * 드라이버가 사는 동안 pinctrl 이 QSPI 핀 P0.17 · P0.19~P0.23 을 H0H1(고드라이브)로
+ * 잡아 둔다.  회로도상 이 핀들은 NC 라 당장 오동작하진 않지만, 쓰지도 않는 페리페럴이
+ * 핀과 전류를 물고 있을 이유가 없다.
+ *
+ * Kconfig 는 따로 손대지 않는다 — 노드를 죽이면 CONFIG_DT_HAS_NORDIC_QSPI_NOR_ENABLED
+ * 가 n 이 되고, CONFIG_NORDIC_QSPI_NOR 은 그 심볼에 의존해 default y 이므로 함께 꺼진다.
+ * pcb.conf 에 =n 을 또 박아 두면 두 곳이 서로 어긋날 여지만 생긴다. */
+&mx25r64 {
+    status = "disabled";
+};
+
+&qspi {
+    status = "disabled";
+};
+
+/* ─── SAADC · 배터리(VDD) 전압 채널 ──────────────────────────────────────────
+ *
+ * 이 보드는 CR2032 가 VDD 를 직접 먹인다 (회로도 Note 1 · 다이오드도 레귤레이터도
+ * 없다 — 부품표 전체가 BT1 C1~C4 CL1 CL2 J1 R1 TP1~TP6 U1 U2 Y1 로 D* 가 없다).
+ * 따라서 **VDD 전압 = 셀 전압**이고, SAADC 의 내부 VDD 소스를 읽으면 그게 곧
+ * 배터리 전압이다.  외부 핀을 쓰지 않는다:
+ *
+ *   - 분압 저항을 달면 상시 누설이 생긴다 (1MΩ+1MΩ 이면 ~1.5µA — idle 전류와 맞먹음).
+ *   - 애초에 이 PCB 의 아날로그 가능 핀(AIN0=P0.02 · AIN1=P0.03)은 회로도상 NC 라
+ *     읽어 봐야 플로팅 노이즈다 (그래서 dummy LED 가 거기 매핑돼 있다).
+ *
+ * reference 를 ADC_REF_VDD_1_4 로 잡으면 **안 된다** — VDD 를 VDD 기준으로 재는
+ * 꼴이라 셀이 닳아도 비율이 그대로여서 값이 움직이지 않는다.  내부 밴드갭 0.6V 를
+ * 기준으로 써야 절대 전압이 나온다.
+ *
+ *   gain 1/6 · ref 0.6V  →  풀스케일 = 0.6 / (1/6) = 3.6V   (3V 셀이 여유 있게 들어감)
+ *   V = (raw / 4095) × 3.6V
+ *
+ * acquisition 10µs — 내부 소스라 임피던스가 낮아 3µs 로도 되지만, 값이 느리게
+ * 변하는 신호라 빠를 이유가 없고 여유를 두는 편이 안전하다.
+ */
+&adc {
+    status = "okay";
+    #address-cells = <1>;
+    #size-cells = <0>;
+
+    /* battery_vdd: main.c 가 아니라 liveness_ping.c 가 DT_IO_CHANNELS 로 잡는다. */
+    channel@0 {
+        reg = <0>;
+        zephyr,gain = "ADC_GAIN_1_6";
+        zephyr,reference = "ADC_REF_INTERNAL";
+        zephyr,acquisition-time = <ADC_ACQ_TIME(ADC_ACQ_TIME_MICROSECONDS, 10)>;
+        zephyr,input-positive = <NRF_SAADC_VDD>;
+        zephyr,resolution = <12>;
+    };
+};
+
+/ {
+    /* liveness_ping.c 가 이 노드를 통해 채널을 찾는다 — 보드별 overlay 가 달라도
+     * 소스는 `DT_IO_CHANNELS_...(DT_PATH(binu_battery))` 하나로 같은 코드를 쓴다. */
+    binu_battery: binu_battery {
+        compatible = "voltage-divider";
+        io-channels = <&adc 0>;
+        /* 분압이 없으므로 1:1. voltage-divider 바인딩을 쓰는 것은 io-channels 를
+         * 실어 나르기 위해서일 뿐, 실제 분압 계산은 하지 않는다. */
+        output-ohms = <1>;
+        full-ohms = <1>;
+    };
+};

@@ -1,0 +1,66 @@
+#include <zephyr/dt-bindings/adc/adc.h>
+#include <zephyr/dt-bindings/adc/nrf-adc.h>
+
+/ {
+    aliases {
+        hall-sensor = &hall_input;
+    };
+
+    hall_keys {
+        compatible = "gpio-keys";
+        hall_input: hall_input {
+            gpios = <&gpio0 3 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>;
+            label = "Hall Sensor";
+        };
+    };
+};
+
+/* ─── SAADC · 배터리(VDD) 전압 채널 ──────────────────────────────────────────
+ *
+ * 이 보드는 CR2032 가 VDD 를 직접 먹인다 (회로도 Note 1 · 다이오드도 레귤레이터도
+ * 없다 — 부품표 전체가 BT1 C1~C4 CL1 CL2 J1 R1 TP1~TP6 U1 U2 Y1 로 D* 가 없다).
+ * 따라서 **VDD 전압 = 셀 전압**이고, SAADC 의 내부 VDD 소스를 읽으면 그게 곧
+ * 배터리 전압이다.  외부 핀을 쓰지 않는다:
+ *
+ *   - 분압 저항을 달면 상시 누설이 생긴다 (1MΩ+1MΩ 이면 ~1.5µA — idle 전류와 맞먹음).
+ *   - 애초에 이 PCB 의 아날로그 가능 핀(AIN0=P0.02 · AIN1=P0.03)은 회로도상 NC 라
+ *     읽어 봐야 플로팅 노이즈다 (그래서 dummy LED 가 거기 매핑돼 있다).
+ *
+ * reference 를 ADC_REF_VDD_1_4 로 잡으면 **안 된다** — VDD 를 VDD 기준으로 재는
+ * 꼴이라 셀이 닳아도 비율이 그대로여서 값이 움직이지 않는다.  내부 밴드갭 0.6V 를
+ * 기준으로 써야 절대 전압이 나온다.
+ *
+ *   gain 1/6 · ref 0.6V  →  풀스케일 = 0.6 / (1/6) = 3.6V   (3V 셀이 여유 있게 들어감)
+ *   V = (raw / 4095) × 3.6V
+ *
+ * acquisition 10µs — 내부 소스라 임피던스가 낮아 3µs 로도 되지만, 값이 느리게
+ * 변하는 신호라 빠를 이유가 없고 여유를 두는 편이 안전하다.
+ */
+&adc {
+    status = "okay";
+    #address-cells = <1>;
+    #size-cells = <0>;
+
+    /* battery_vdd: main.c 가 아니라 liveness_ping.c 가 DT_IO_CHANNELS 로 잡는다. */
+    channel@0 {
+        reg = <0>;
+        zephyr,gain = "ADC_GAIN_1_6";
+        zephyr,reference = "ADC_REF_INTERNAL";
+        zephyr,acquisition-time = <ADC_ACQ_TIME(ADC_ACQ_TIME_MICROSECONDS, 10)>;
+        zephyr,input-positive = <NRF_SAADC_VDD>;
+        zephyr,resolution = <12>;
+    };
+};
+
+/ {
+    /* liveness_ping.c 가 이 노드를 통해 채널을 찾는다 — 보드별 overlay 가 달라도
+     * 소스는 `DT_IO_CHANNELS_...(DT_PATH(binu_battery))` 하나로 같은 코드를 쓴다. */
+    binu_battery: binu_battery {
+        compatible = "voltage-divider";
+        io-channels = <&adc 0>;
+        /* 분압이 없으므로 1:1. voltage-divider 바인딩을 쓰는 것은 io-channels 를
+         * 실어 나르기 위해서일 뿐, 실제 분압 계산은 하지 않는다. */
+        output-ohms = <1>;
+        full-ohms = <1>;
+    };
+};
