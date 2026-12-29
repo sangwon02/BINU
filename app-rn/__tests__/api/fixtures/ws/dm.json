@@ -1,0 +1,9 @@
+{
+  "type": "dm",
+  "ts": "2026-06-24T10:00:00+00:00",
+  "room": "r_1a2b3c4d",
+  "from": "alice",
+  "from_nickname": "Alice",
+  "to": "bob",
+  "text": "direct hello"
+}

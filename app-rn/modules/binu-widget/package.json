@@ -1,0 +1,12 @@
+{
+  "name": "binu-widget",
+  "version": "0.1.0",
+  "description": "BINU home-screen widget · masticon letter alerts (Android first)",
+  "main": "index.ts",
+  "private": true,
+  "peerDependencies": {
+    "expo": "*",
+    "expo-modules-core": "*",
+    "react-native": "*"
+  }
+}

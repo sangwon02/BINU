@@ -1,0 +1,1262 @@
+{
+  "capdigo": [
+    {
+      "id": 0,
+      "route": null,
+      "input": null,
+      "label": null,
+      "app1": [],
+      "rejects": [],
+      "mem": {
+        "plan": null,
+        "places": [],
+        "n_plans": 0
+      }
+    },
+    {
+      "id": 1,
+      "route": "sched.datetime",
+      "input": "[task] judge\n[mem] -\n[recent] m0 peer: 다들 이번 주말에 뭐 해?\n[target] m1 peer: 난 토요일 저녁 비어!\n[cand] schedule.date(토요일) schedule.time(저녁)",
+      "label": {
+        "i": 0,
+        "r": "vague_plan"
+      },
+      "app1": [],
+      "rejects": [],
+      "mem": {
+        "plan": null,
+        "places": [],
+        "n_plans": 0
+      }
+    },
+    {
+      "id": 2,
+      "route": null,
+      "input": null,
+      "label": null,
+      "app1": [],
+      "rejects": [],
+      "mem": {
+        "plan": null,
+        "places": [],
+        "n_plans": 0
+      }
+    },
+    {
+      "id": 3,
+      "route": null,
+      "input": null,
+      "label": null,
+      "app1": [],
+      "rejects": [],
+      "mem": {
+        "plan": null,
+        "places": [],
+        "n_plans": 0
+      }
+    },
+    {
+      "id": 4,
+      "route": "sched.strong",
+      "input": "[task] judge\n[mem] -\n[recent] m2 me: 오 그럼 오랜만에 얼굴 보자! / m3 peer: ㅇㅇ 시간 한번 잡아보자\n[target] m4 peer: 토요일 저녁 6시 어때?\n[cand] schedule.date(토요일) schedule.time(저녁) schedule.time(6시) propose(어때)",
+      "label": {
+        "i": 1,
+        "p": "new",
+        "t": [
+          {
+            "n": "sch",
+            "in": "propose",
+            "d": ["토요일", "m4"],
+            "h": ["저녁 6시", "m4"]
+          }
+        ]
+      },
+      "app1": [],
+      "rejects": [],
+      "mem": {
+        "plan": {
+          "id": 1,
+          "status": "proposed",
+          "ts": 1796123760000,
+          "d": {
+            "v": "토요일",
+            "m": 4
+          },
+          "h": {
+            "v": "저녁 6시",
+            "m": 4
+          }
+        },
+        "places": [],
+        "n_plans": 1
+      }
+    },
+    {
+      "id": 5,
+      "route": "sched.open",
+      "input": "[task] judge\n[mem] plan p1 proposed | date 토요일 @m4 | time 저녁 6시 @m4\n[recent] m3 peer: ㅇㅇ 시간 한번 잡아보자 / m4 peer: 토요일 저녁 6시 어때?\n[target] m5 me: 좋아! 을지로 3가 어때?\n[cand] schedule.agree_lead(좋아) travel.place(을지로) propose(어때)",
+      "label": {
+        "i": 1,
+        "p": "same",
+        "t": [
+          {
+            "n": "sch",
+            "in": "propose",
+            "l": ["을지로 3가", "m5"]
+          },
+          {
+            "n": "app1",
+            "tr": "context",
+            "dst": ["을지로 3가", "m5"]
+          }
+        ]
+      },
+      "app1": [
+        {
+          "trigger": "context",
+          "dst": "을지로 3가",
+          "plan": 1,
+          "ts": 1796123820000
+        }
+      ],
+      "rejects": [],
+      "mem": {
+        "plan": {
+          "id": 1,
+          "status": "proposed",
+          "ts": 1796123820000,
+          "d": {
+            "v": "토요일",
+            "m": 4
+          },
+          "h": {
+            "v": "저녁 6시",
+            "m": 4
+          },
+          "l": {
+            "v": "을지로 3가",
+            "m": 5
+          }
+        },
+        "places": [
+          {
+            "v": "을지로",
+            "m": 5,
+            "ts": 1796123820000
+          }
+        ],
+        "n_plans": 1
+      }
+    },
+    {
+      "id": 6,
+      "route": "sched.open",
+      "input": "[task] judge\n[mem] plan p1 proposed | date 토요일 @m4 | time 저녁 6시 @m4 | loc 을지로 3가 @m5 ; place 을지로 @m5\n[recent] m4 peer: 토요일 저녁 6시 어때? / m5 me: 좋아! 을지로 3가 어때?\n[target] m6 peer: 좋아 그때 봐 ㅎㅎ\n[cand] schedule.agree(좋아 그때 봐) schedule.meet_see(그때 봐)",
+      "label": {
+        "i": 1,
+        "p": "same",
+        "t": [
+          {
+            "n": "sch",
+            "in": "confirm",
+            "d": ["토요일", "mem"],
+            "h": ["저녁 6시", "mem"],
+            "l": ["을지로 3가", "mem"]
+          },
+          {
+            "n": "app1",
+            "tr": "confirm",
+            "dst": ["을지로 3가", "mem"]
+          }
+        ]
+      },
+      "app1": [
+        {
+          "trigger": "confirm",
+          "dst": "을지로 3가",
+          "plan": 1,
+          "ts": 1796123880000
+        }
+      ],
+      "rejects": [],
+      "mem": {
+        "plan": {
+          "id": 1,
+          "status": "agreed",
+          "ts": 1796123880000,
+          "d": {
+            "v": "토요일",
+            "m": 4
+          },
+          "h": {
+            "v": "저녁 6시",
+            "m": 4
+          },
+          "l": {
+            "v": "을지로 3가",
+            "m": 5
+          }
+        },
+        "places": [
+          {
+            "v": "을지로",
+            "m": 5,
+            "ts": 1796123820000
+          }
+        ],
+        "n_plans": 1
+      }
+    },
+    {
+      "id": 7,
+      "route": "travel.ask",
+      "input": "[task] judge\n[mem] plan p1 agreed | date 토요일 @m4 | time 저녁 6시 @m4 | loc 을지로 3가 @m5 ; place 을지로 @m5\n[recent] m5 me: 좋아! 을지로 3가 어때? / m6 peer: 좋아 그때 봐 ㅎㅎ\n[target] m7 peer: 근데 너 을지로 3가까지 얼마나 걸려?\n[cand] travel.place(을지로) travel.travel_q(얼마나 걸)",
+      "label": {
+        "i": 1,
+        "p": "same",
+        "t": [
+          {
+            "n": "app1",
+            "tr": "context",
+            "dst": ["을지로 3가", "m7"]
+          }
+        ]
+      },
+      "app1": [
+        {
+          "trigger": "context",
+          "dst": "을지로 3가",
+          "plan": 1,
+          "ts": 1796124000000
+        }
+      ],
+      "rejects": [],
+      "mem": {
+        "plan": {
+          "id": 1,
+          "status": "agreed",
+          "ts": 1796123880000,
+          "d": {
+            "v": "토요일",
+            "m": 4
+          },
+          "h": {
+            "v": "저녁 6시",
+            "m": 4
+          },
+          "l": {
+            "v": "을지로 3가",
+            "m": 5
+          }
+        },
+        "places": [
+          {
+            "v": "을지로",
+            "m": 7,
+            "ts": 1796124000000
+          }
+        ],
+        "n_plans": 1
+      }
+    },
+    {
+      "id": 8,
+      "route": "travel.ask",
+      "input": "[task] judge\n[mem] plan p1 agreed | date 토요일 @m4 | time 저녁 6시 @m4 | loc 을지로 3가 @m5 ; place 을지로 @m7\n[recent] m6 peer: 좋아 그때 봐 ㅎㅎ / m7 peer: 근데 너 을지로 3가까지 얼마나 걸려?\n[target] m8 me: 버스 타면 40분쯤?\n[cand] travel.travel_mode(버스)",
+      "label": {
+        "i": 0,
+        "r": "casual_chat"
+      },
+      "app1": [],
+      "rejects": [],
+      "mem": {
+        "plan": {
+          "id": 1,
+          "status": "agreed",
+          "ts": 1796123880000,
+          "d": {
+            "v": "토요일",
+            "m": 4
+          },
+          "h": {
+            "v": "저녁 6시",
+            "m": 4
+          },
+          "l": {
+            "v": "을지로 3가",
+            "m": 5
+          }
+        },
+        "places": [
+          {
+            "v": "을지로",
+            "m": 7,
+            "ts": 1796124000000
+          }
+        ],
+        "n_plans": 1
+      }
+    },
+    {
+      "id": 9,
+      "route": "sched.strong",
+      "input": "[task] judge\n[mem] plan p1 agreed | date 토요일 @m4 | time 저녁 6시 @m4 | loc 을지로 3가 @m5 ; place 을지로 @m7\n[recent] m7 peer: 근데 너 을지로 3가까지 얼마나 걸려? / m8 me: 버스 타면 40분쯤?\n[target] m9 peer: 미안 7시로 미뤄도 돼?\n[cand] schedule.time(7시) schedule.change(미뤄)",
+      "label": {
+        "i": 1,
+        "p": "same",
+        "t": [
+          {
+            "n": "sch",
+            "in": "reschedule",
+            "h": ["7시", "m9"]
+          }
+        ]
+      },
+      "app1": [],
+      "rejects": [],
+      "mem": {
+        "plan": {
+          "id": 1,
+          "status": "proposed",
+          "ts": 1796124300000,
+          "d": {
+            "v": "토요일",
+            "m": 4
+          },
+          "h": {
+            "v": "7시",
+            "m": 9
+          },
+          "l": {
+            "v": "을지로 3가",
+            "m": 5
+          }
+        },
+        "places": [
+          {
+            "v": "을지로",
+            "m": 7,
+            "ts": 1796124000000
+          }
+        ],
+        "n_plans": 1
+      }
+    },
+    {
+      "id": 10,
+      "route": "travel.ask",
+      "input": "[task] judge\n[mem] plan p1 proposed | date 토요일 @m4 | time 7시 @m9 | loc 을지로 3가 @m5 ; place 을지로 @m7\n[recent] m8 me: 버스 타면 40분쯤? / m9 peer: 미안 7시로 미뤄도 돼?\n[target] m10 peer: 나 어제 거기 가는 데 2시간 걸렸어\n[cand] past(어제) travel.place_ref(거기) travel.travel_q(2시간 걸) past(걸렸)",
+      "label": {
+        "i": 0,
+        "r": "past_or_cancelled"
+      },
+      "app1": [],
+      "rejects": [],
+      "mem": {
+        "plan": {
+          "id": 1,
+          "status": "proposed",
+          "ts": 1796124300000,
+          "d": {
+            "v": "토요일",
+            "m": 4
+          },
+          "h": {
+            "v": "7시",
+            "m": 9
+          },
+          "l": {
+            "v": "을지로 3가",
+            "m": 5
+          }
+        },
+        "places": [
+          {
+            "v": "을지로",
+            "m": 7,
+            "ts": 1796124000000
+          }
+        ],
+        "n_plans": 1
+      }
+    },
+    {
+      "id": 11,
+      "route": "sched.strong",
+      "input": "[task] judge\n[mem] plan p1 proposed | date 토요일 @m4 | time 7시 @m9 | loc 을지로 3가 @m5 ; place 을지로 @m7\n[recent] m9 peer: 미안 7시로 미뤄도 돼? / m10 peer: 나 어제 거기 가는 데 2시간 걸렸어\n[target] m11 me: 그럼 토요일 7시에 보자\n[cand] schedule.date(토요일) schedule.time(7시) propose(에 보) schedule.meet(보자)",
+      "label": {
+        "i": 1,
+        "p": "same",
+        "t": [
+          {
+            "n": "sch",
+            "in": "confirm",
+            "d": ["토요일", "m11"],
+            "h": ["7시", "m11"],
+            "l": ["음지로", "m11"]
+          }
+        ]
+      },
+      "app1": [],
+      "rejects": ["evidence:l"],
+      "mem": {
+        "plan": {
+          "id": 1,
+          "status": "agreed",
+          "ts": 1796124420000,
+          "d": {
+            "v": "토요일",
+            "m": 11
+          },
+          "h": {
+            "v": "7시",
+            "m": 11
+          },
+          "l": {
+            "v": "을지로 3가",
+            "m": 5
+          }
+        },
+        "places": [
+          {
+            "v": "을지로",
+            "m": 7,
+            "ts": 1796124000000
+          }
+        ],
+        "n_plans": 1
+      }
+    }
+  ],
+  "mom": [
+    {
+      "id": 0,
+      "route": null,
+      "input": null,
+      "label": null,
+      "app1": [],
+      "rejects": [],
+      "mem": {
+        "plan": null,
+        "places": [],
+        "n_plans": 0
+      }
+    },
+    {
+      "id": 1,
+      "route": null,
+      "input": null,
+      "label": null,
+      "app1": [],
+      "rejects": [],
+      "mem": {
+        "plan": null,
+        "places": [],
+        "n_plans": 0
+      }
+    },
+    {
+      "id": 2,
+      "route": "sched.datetime",
+      "input": "[task] judge\n[mem] -\n[recent] m0 peer: 저녁 먹었니? / m1 me: 네 먹었어요\n[target] m2 peer: 토요일 저녁 6시에 할머니 댁 갈 수 있니?\n[cand] schedule.date(토요일) schedule.time(저녁) schedule.time(6시)",
+      "label": {
+        "i": 1,
+        "p": "new",
+        "t": [
+          {
+            "n": "sch",
+            "in": "propose",
+            "d": ["토요일", "m2"],
+            "h": ["저녁 6시", "m2"]
+          }
+        ]
+      },
+      "app1": [],
+      "rejects": [],
+      "mem": {
+        "plan": {
+          "id": 1,
+          "status": "proposed",
+          "ts": 1796205960000,
+          "d": {
+            "v": "토요일",
+            "m": 2
+          },
+          "h": {
+            "v": "저녁 6시",
+            "m": 2
+          }
+        },
+        "places": [],
+        "n_plans": 1
+      }
+    },
+    {
+      "id": 3,
+      "route": null,
+      "input": null,
+      "label": null,
+      "app1": [],
+      "rejects": [],
+      "mem": {
+        "plan": {
+          "id": 1,
+          "status": "proposed",
+          "ts": 1796205960000,
+          "d": {
+            "v": "토요일",
+            "m": 2
+          },
+          "h": {
+            "v": "저녁 6시",
+            "m": 2
+          }
+        },
+        "places": [],
+        "n_plans": 1
+      }
+    },
+    {
+      "id": 4,
+      "route": "sched.open",
+      "input": "[task] judge\n[mem] plan p1 proposed | date 토요일 @m2 | time 저녁 6시 @m2\n[recent] m2 peer: 토요일 저녁 6시에 할머니 댁 갈 수 있니? / m3 me: 네 갈게요\n[target] m4 me: 좋아요\n[cand] schedule.agree(좋아요)",
+      "label": {
+        "i": 1,
+        "p": "same",
+        "t": [
+          {
+            "n": "sch",
+            "in": "confirm",
+            "d": ["토요일", "mem"],
+            "h": ["저녁 6시", "mem"]
+          }
+        ],
+        "s": "no_place"
+      },
+      "app1": [],
+      "rejects": [],
+      "mem": {
+        "plan": {
+          "id": 1,
+          "status": "agreed",
+          "ts": 1796206050000,
+          "d": {
+            "v": "토요일",
+            "m": 2
+          },
+          "h": {
+            "v": "저녁 6시",
+            "m": 2
+          }
+        },
+        "places": [],
+        "n_plans": 1
+      }
+    },
+    {
+      "id": 5,
+      "route": "sched.datetime",
+      "input": "[task] judge\n[mem] plan p1 agreed | date 토요일 @m2 | time 저녁 6시 @m2\n[recent] m3 me: 네 갈게요 / m4 me: 좋아요\n[target] m5 peer: 아빠 내일 2시에 치과 가신대\n[cand] schedule.date(내일) schedule.time(2시)",
+      "label": {
+        "i": 0,
+        "r": "not_attending"
+      },
+      "app1": [],
+      "rejects": [],
+      "mem": {
+        "plan": {
+          "id": 1,
+          "status": "agreed",
+          "ts": 1796206050000,
+          "d": {
+            "v": "토요일",
+            "m": 2
+          },
+          "h": {
+            "v": "저녁 6시",
+            "m": 2
+          }
+        },
+        "places": [],
+        "n_plans": 1
+      }
+    },
+    {
+      "id": 6,
+      "route": "sched.strong",
+      "input": "[task] judge\n[mem] plan p1 agreed | date 토요일 @m2 | time 저녁 6시 @m2\n[recent] m4 me: 좋아요 / m5 peer: 아빠 내일 2시에 치과 가신대\n[target] m6 peer: 토요일 약속 취소됐어\n[cand] schedule.date(토요일) schedule.meet(약속) schedule.change(취소)",
+      "label": {
+        "i": 1,
+        "p": "same",
+        "t": [
+          {
+            "n": "sch",
+            "in": "cancel"
+          }
+        ]
+      },
+      "app1": [],
+      "rejects": [],
+      "mem": {
+        "plan": {
+          "id": 1,
+          "status": "cancelled",
+          "ts": 1796256000000,
+          "d": {
+            "v": "토요일",
+            "m": 2
+          },
+          "h": {
+            "v": "저녁 6시",
+            "m": 2
+          }
+        },
+        "places": [],
+        "n_plans": 1
+      }
+    }
+  ],
+  "reject": [
+    {
+      "id": 0,
+      "route": "sched.strong",
+      "input": "[task] judge\n[mem] -\n[recent] -\n[target] m0 me: 금요일 6시 강남역 어때?\n[cand] schedule.date(금요일) schedule.time(6시) travel.place(강남) travel.place(강남역) propose(어때)",
+      "label": {
+        "i": 1,
+        "p": "new",
+        "t": [
+          {
+            "n": "sch",
+            "in": "propose",
+            "d": ["금요일", "m0"],
+            "h": ["6시", "m0"],
+            "l": ["강남역", "m0"]
+          }
+        ]
+      },
+      "app1": [],
+      "rejects": [],
+      "mem": {
+        "plan": {
+          "id": 1,
+          "status": "proposed",
+          "ts": 1796353200000,
+          "d": {
+            "v": "금요일",
+            "m": 0
+          },
+          "h": {
+            "v": "6시",
+            "m": 0
+          },
+          "l": {
+            "v": "강남역",
+            "m": 0
+          }
+        },
+        "places": [
+          {
+            "v": "강남",
+            "m": 0,
+            "ts": 1796353200000
+          },
+          {
+            "v": "강남역",
+            "m": 0,
+            "ts": 1796353200000
+          }
+        ],
+        "n_plans": 1
+      }
+    },
+    {
+      "id": 1,
+      "route": "sched.open",
+      "input": "[task] judge\n[mem] plan p1 proposed | date 금요일 @m0 | time 6시 @m0 | loc 강남역 @m0 ; place 강남 @m0, 강남역 @m0\n[recent] m0 me: 금요일 6시 강남역 어때?\n[target] m1 peer: 금욜은 안돼 토욜은?\n[cand] schedule.date(금욜) schedule.reject(안돼) schedule.date(토욜)",
+      "label": {
+        "i": 1,
+        "p": "same",
+        "t": [
+          {
+            "n": "sch",
+            "in": "propose",
+            "d": ["토욜", "m1"]
+          }
+        ]
+      },
+      "app1": [],
+      "rejects": [],
+      "mem": {
+        "plan": {
+          "id": 1,
+          "status": "proposed",
+          "ts": 1796353260000,
+          "d": {
+            "v": "토욜",
+            "m": 1
+          },
+          "h": {
+            "v": "6시",
+            "m": 0
+          },
+          "l": {
+            "v": "강남역",
+            "m": 0
+          }
+        },
+        "places": [
+          {
+            "v": "강남",
+            "m": 0,
+            "ts": 1796353200000
+          },
+          {
+            "v": "강남역",
+            "m": 0,
+            "ts": 1796353200000
+          }
+        ],
+        "n_plans": 1
+      }
+    },
+    {
+      "id": 2,
+      "route": "sched.open",
+      "input": "[task] judge\n[mem] plan p1 proposed | date 토욜 @m1 | time 6시 @m0 | loc 강남역 @m0 ; place 강남 @m0, 강남역 @m0\n[recent] m0 me: 금요일 6시 강남역 어때? / m1 peer: 금욜은 안돼 토욜은?\n[target] m2 me: 토요일은 나도 안돼\n[cand] schedule.date(토요일) schedule.reject(안돼)",
+      "label": {
+        "i": 1,
+        "p": "same",
+        "t": [
+          {
+            "n": "sch",
+            "in": "cancel"
+          }
+        ]
+      },
+      "app1": [],
+      "rejects": [],
+      "mem": {
+        "plan": {
+          "id": 1,
+          "status": "cancelled",
+          "ts": 1796353320000,
+          "d": {
+            "v": "토욜",
+            "m": 1
+          },
+          "h": {
+            "v": "6시",
+            "m": 0
+          },
+          "l": {
+            "v": "강남역",
+            "m": 0
+          }
+        },
+        "places": [
+          {
+            "v": "강남",
+            "m": 0,
+            "ts": 1796353200000
+          },
+          {
+            "v": "강남역",
+            "m": 0,
+            "ts": 1796353200000
+          }
+        ],
+        "n_plans": 1
+      }
+    },
+    {
+      "id": 3,
+      "route": "sched.open",
+      "input": "[task] judge\n[mem] plan p1 cancelled | date 토욜 @m1 | time 6시 @m0 | loc 강남역 @m0 ; place 강남 @m0, 강남역 @m0\n[recent] m1 peer: 금욜은 안돼 토욜은? / m2 me: 토요일은 나도 안돼\n[target] m3 peer: 그럼 담주 월요일?\n[cand] schedule.date(담주) schedule.date(월요일)",
+      "label": {
+        "i": 1,
+        "p": "same",
+        "t": [
+          {
+            "n": "sch",
+            "in": "propose",
+            "d": ["담주 월요일", "m3"]
+          }
+        ]
+      },
+      "app1": [],
+      "rejects": [],
+      "mem": {
+        "plan": {
+          "id": 1,
+          "status": "proposed",
+          "ts": 1796353380000,
+          "d": {
+            "v": "담주 월요일",
+            "m": 3
+          },
+          "h": {
+            "v": "6시",
+            "m": 0
+          },
+          "l": {
+            "v": "강남역",
+            "m": 0
+          }
+        },
+        "places": [
+          {
+            "v": "강남",
+            "m": 0,
+            "ts": 1796353200000
+          },
+          {
+            "v": "강남역",
+            "m": 0,
+            "ts": 1796353200000
+          }
+        ],
+        "n_plans": 1
+      }
+    },
+    {
+      "id": 4,
+      "route": "sched.open",
+      "input": "[task] judge\n[mem] plan p1 proposed | date 담주 월요일 @m3 | time 6시 @m0 | loc 강남역 @m0 ; place 강남 @m0, 강남역 @m0\n[recent] m2 me: 토요일은 나도 안돼 / m3 peer: 그럼 담주 월요일?\n[target] m4 me: ㅇㅇ\n[cand] schedule.agree(ㅇㅇ)",
+      "label": {
+        "i": 1,
+        "p": "same",
+        "t": [
+          {
+            "n": "sch",
+            "in": "confirm",
+            "d": ["담주 월요일", "mem"],
+            "h": ["6시", "mem"],
+            "l": ["강남역", "mem"]
+          }
+        ]
+      },
+      "app1": [],
+      "rejects": [],
+      "mem": {
+        "plan": {
+          "id": 1,
+          "status": "agreed",
+          "ts": 1796353440000,
+          "d": {
+            "v": "담주 월요일",
+            "m": 3
+          },
+          "h": {
+            "v": "6시",
+            "m": 0
+          },
+          "l": {
+            "v": "강남역",
+            "m": 0
+          }
+        },
+        "places": [
+          {
+            "v": "강남",
+            "m": 0,
+            "ts": 1796353200000
+          },
+          {
+            "v": "강남역",
+            "m": 0,
+            "ts": 1796353200000
+          }
+        ],
+        "n_plans": 1
+      }
+    },
+    {
+      "id": 5,
+      "route": "sched.strong",
+      "input": "[task] judge\n[mem] plan p1 agreed | date 담주 월요일 @m3 | time 6시 @m0 | loc 강남역 @m0 ; place 강남 @m0, 강남역 @m0\n[recent] m3 peer: 그럼 담주 월요일? / m4 me: ㅇㅇ\n[target] m5 peer: 미안 월요일 취소해야겠다\n[cand] schedule.date(월요일) schedule.change(취소)",
+      "label": {
+        "i": 1,
+        "p": "same",
+        "t": [
+          {
+            "n": "sch",
+            "in": "cancel"
+          }
+        ]
+      },
+      "app1": [],
+      "rejects": [],
+      "mem": {
+        "plan": {
+          "id": 1,
+          "status": "cancelled",
+          "ts": 1796428800000,
+          "d": {
+            "v": "담주 월요일",
+            "m": 3
+          },
+          "h": {
+            "v": "6시",
+            "m": 0
+          },
+          "l": {
+            "v": "강남역",
+            "m": 0
+          }
+        },
+        "places": [
+          {
+            "v": "강남",
+            "m": 0,
+            "ts": 1796353200000
+          },
+          {
+            "v": "강남역",
+            "m": 0,
+            "ts": 1796353200000
+          }
+        ],
+        "n_plans": 1
+      }
+    },
+    {
+      "id": 6,
+      "route": null,
+      "input": null,
+      "label": null,
+      "app1": [],
+      "rejects": [],
+      "mem": {
+        "plan": null,
+        "places": [
+          {
+            "v": "강남",
+            "m": 0,
+            "ts": 1796353200000
+          },
+          {
+            "v": "강남역",
+            "m": 0,
+            "ts": 1796353200000
+          }
+        ],
+        "n_plans": 1
+      }
+    }
+  ],
+  "expiry": [
+    {
+      "id": 0,
+      "route": "sched.strong",
+      "input": "[task] judge\n[mem] -\n[recent] -\n[target] m0 peer: 🎉 송정역에서 보자 내일 2시\n[cand] travel.place(송정역) propose(에서 보) schedule.meet(보자) schedule.date(내일) schedule.time(2시)",
+      "label": {
+        "i": 1,
+        "p": "new",
+        "t": [
+          {
+            "n": "sch",
+            "in": "confirm",
+            "d": ["내일", "m0"],
+            "h": ["2시", "m0"],
+            "l": ["송정역", "m0"]
+          }
+        ]
+      },
+      "app1": [],
+      "rejects": [],
+      "mem": {
+        "plan": {
+          "id": 1,
+          "status": "agreed",
+          "ts": 1793494800000,
+          "d": {
+            "v": "내일",
+            "m": 0
+          },
+          "h": {
+            "v": "2시",
+            "m": 0
+          },
+          "l": {
+            "v": "송정역",
+            "m": 0
+          }
+        },
+        "places": [
+          {
+            "v": "송정역",
+            "m": 0,
+            "ts": 1793494800000
+          }
+        ],
+        "n_plans": 1
+      }
+    },
+    {
+      "id": 1,
+      "route": null,
+      "input": null,
+      "label": null,
+      "app1": [],
+      "rejects": [],
+      "mem": {
+        "plan": null,
+        "places": [
+          {
+            "v": "송정역",
+            "m": 0,
+            "ts": 1793494800000
+          }
+        ],
+        "n_plans": 1
+      }
+    },
+    {
+      "id": 2,
+      "route": "travel.ask",
+      "input": "[task] judge\n[mem] place 송정역 @m0\n[recent] m0 peer: 🎉 송정역에서 보자 내일 2시 / m1 me: 좋아\n[target] m2 peer: 거기까지 얼마나 걸려?\n[cand] travel.place_ref(거기) travel.travel_q(얼마나 걸)",
+      "label": {
+        "i": 1,
+        "p": "same",
+        "t": [
+          {
+            "n": "app1",
+            "tr": "context",
+            "dst": ["송정역", "mem"]
+          }
+        ]
+      },
+      "app1": [
+        {
+          "trigger": "context",
+          "dst": "송정역",
+          "plan": null,
+          "ts": 1794009600000
+        }
+      ],
+      "rejects": [],
+      "mem": {
+        "plan": null,
+        "places": [
+          {
+            "v": "송정역",
+            "m": 0,
+            "ts": 1793494800000
+          }
+        ],
+        "n_plans": 1
+      }
+    },
+    {
+      "id": 3,
+      "route": null,
+      "input": null,
+      "label": null,
+      "app1": [],
+      "rejects": [],
+      "mem": {
+        "plan": null,
+        "places": [],
+        "n_plans": 1
+      }
+    },
+    {
+      "id": 4,
+      "route": null,
+      "input": null,
+      "label": null,
+      "app1": [],
+      "rejects": [],
+      "mem": {
+        "plan": null,
+        "places": [
+          {
+            "v": "강남",
+            "m": 4,
+            "ts": 1794189600000
+          },
+          {
+            "v": "신촌",
+            "m": 4,
+            "ts": 1794189600000
+          },
+          {
+            "v": "명동",
+            "m": 4,
+            "ts": 1794189600000
+          },
+          {
+            "v": "이태원",
+            "m": 4,
+            "ts": 1794189600000
+          },
+          {
+            "v": "건대",
+            "m": 4,
+            "ts": 1794189600000
+          },
+          {
+            "v": "잠실",
+            "m": 4,
+            "ts": 1794189600000
+          },
+          {
+            "v": "여의도",
+            "m": 4,
+            "ts": 1794189600000
+          },
+          {
+            "v": "성수동",
+            "m": 4,
+            "ts": 1794189600000
+          },
+          {
+            "v": "합정",
+            "m": 4,
+            "ts": 1794189600000
+          },
+          {
+            "v": "연남동",
+            "m": 4,
+            "ts": 1794189600000
+          }
+        ],
+        "n_plans": 1
+      }
+    }
+  ],
+  "malformed": [
+    {
+      "id": 0,
+      "route": "sched.strong",
+      "input": "[task] judge\n[mem] -\n[recent] -\n[target] m0 peer: 내일 3시 회의입니다\n[cand] schedule.date(내일) schedule.time(3시) schedule.meet(회의)",
+      "label": {
+        "i": 2
+      },
+      "app1": [],
+      "rejects": ["schema:plan"],
+      "mem": {
+        "plan": null,
+        "places": [],
+        "n_plans": 0
+      }
+    },
+    {
+      "id": 1,
+      "route": "sched.strong",
+      "input": "[task] judge\n[mem] -\n[recent] m0 peer: 내일 3시 회의입니다\n[target] m1 peer: 모레 4시 미팅 어때?\n[cand] schedule.date(모레) schedule.time(4시) schedule.meet(미팅) propose(어때)",
+      "label": {
+        "i": 0,
+        "r": "bogus",
+        "t": [
+          {
+            "n": "sch"
+          }
+        ]
+      },
+      "app1": [],
+      "rejects": ["schema:tools_without_intervene", "enum:r"],
+      "mem": {
+        "plan": null,
+        "places": [],
+        "n_plans": 0
+      }
+    },
+    {
+      "id": 2,
+      "route": "sched.strong",
+      "input": "[task] judge\n[mem] -\n[recent] m0 peer: 내일 3시 회의입니다 / m1 peer: 모레 4시 미팅 어때?\n[target] m2 peer: 금요일 5시 회식 어때?\n[cand] schedule.date(금요일) schedule.time(5시) schedule.meet(회식) propose(어때)",
+      "label": {
+        "i": 1,
+        "p": "maybe",
+        "t": [
+          {
+            "n": "foo"
+          },
+          {
+            "n": "sch",
+            "in": "plan"
+          },
+          {
+            "n": "app1",
+            "tr": "walk",
+            "dst": ["x", "m2"]
+          }
+        ]
+      },
+      "app1": [],
+      "rejects": ["enum:n", "enum:in", "enum:tr", "enum:p"],
+      "mem": {
+        "plan": null,
+        "places": [],
+        "n_plans": 0
+      }
+    },
+    {
+      "id": 3,
+      "route": "sched.strong",
+      "input": "[task] judge\n[mem] -\n[recent] m1 peer: 모레 4시 미팅 어때? / m2 peer: 금요일 5시 회식 어때?\n[target] m3 peer: 토요일 1시 모임 어때?\n[cand] schedule.date(토요일) schedule.time(1시) schedule.meet(모임) propose(어때)",
+      "label": {
+        "i": 1,
+        "p": "new",
+        "t": [
+          {
+            "n": "sch",
+            "in": "propose",
+            "d": ["토요일", "m99"],
+            "h": "1시",
+            "l": ["", "m3"]
+          }
+        ]
+      },
+      "app1": [],
+      "rejects": ["src:d", "schema:h", "evidence:l"],
+      "mem": {
+        "plan": {
+          "id": 1,
+          "status": "proposed",
+          "ts": 1796083380000
+        },
+        "places": [],
+        "n_plans": 1
+      }
+    },
+    {
+      "id": 4,
+      "route": "sched.strong",
+      "input": "[task] judge\n[mem] plan p1 proposed\n[recent] m2 peer: 금요일 5시 회식 어때? / m3 peer: 토요일 1시 모임 어때?\n[target] m4 peer: 일요일 2시 스터디 어때?\n[cand] schedule.date(일요일) schedule.time(2시) schedule.meet(스터디) propose(어때)",
+      "label": {
+        "i": 1,
+        "p": "new",
+        "t": [
+          {
+            "n": "sch",
+            "in": "propose",
+            "d": ["일요일", "m4"],
+            "h": ["2시", "mem"]
+          },
+          {
+            "n": "app1",
+            "tr": "context",
+            "dst": ["강남", "mem"]
+          }
+        ]
+      },
+      "app1": [],
+      "rejects": ["evidence:h", "evidence:dst"],
+      "mem": {
+        "plan": {
+          "id": 2,
+          "status": "proposed",
+          "ts": 1796083440000,
+          "d": {
+            "v": "일요일",
+            "m": 4
+          }
+        },
+        "places": [],
+        "n_plans": 2
+      }
+    }
+  ]
+}

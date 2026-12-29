@@ -1,0 +1,11 @@
+{
+  "conversation_id": "r_1a2b3c4d",
+  "disappearing_enabled": true,
+  "default_disappear_after_sec": 86400,
+  "read_receipt_enabled": true,
+  "tap_to_reveal_enabled": false,
+  "screen_lock_required": true,
+  "block_capture": true,
+  "block_download": false,
+  "updated_at": "2026-06-24T10:00:00+00:00"
+}

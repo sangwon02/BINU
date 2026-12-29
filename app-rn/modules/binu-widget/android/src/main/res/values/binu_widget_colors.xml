@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- binu-widget-kit 의 색상 토큰. 앱 리소스와 병합되므로 이름에 widget_ 접두를 붙인다. -->
+<resources>
+    <color name="masticon_lime">#DDEB47</color>
+    <color name="widget_orange">#F2562B</color>
+    <color name="widget_cyan">#4FE3FF</color>
+    <color name="widget_yellow">#FFD84A</color>
+    <color name="widget_white">#FFFFFF</color>
+    <color name="widget_black">#000000</color>
+    <!-- 바닥선 — 스페이스 인베이더의 땅선처럼 흐린 라임. -->
+    <color name="widget_ground">#59DDEB47</color>
+</resources>

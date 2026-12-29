@@ -1,0 +1,1 @@
+{"file": "eol-variants.md", "meta": {"이름": "줄바꿈 시험", "직군": "기타", "버전": 2}, "cards": [{"id": "my-01", "title": "줄바꿈", "rule": "줄바꿈이 달라도 같다", "violate": ["첫 예문"], "allow": ["괜찮은 말"], "line": 5}], "items": [{"section": "now", "kind": "term", "term": "비밀코드", "line": 11}], "skipped": [{"line": 12, "message": "너무 짧아서 아무 대화에나 걸릴 단어예요"}], "errors": []}

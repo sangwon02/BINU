@@ -1,0 +1,12 @@
+{
+  "name": "binu-nearby",
+  "version": "0.1.0",
+  "description": "BINU nearby friend discovery over BLE (advertise + scan while the Find screen is open)",
+  "main": "index.ts",
+  "private": true,
+  "peerDependencies": {
+    "expo": "*",
+    "expo-modules-core": "*",
+    "react-native": "*"
+  }
+}

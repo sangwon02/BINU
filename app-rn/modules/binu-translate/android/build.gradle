@@ -1,0 +1,42 @@
+// modules/binu-translate/android/build.gradle
+//
+// 채팅 한/영 번역 — Google ML Kit 기기 안 번역. 글은 기기 밖으로 나가지 않는다(언어팩만 한 번 받는다).
+// Expo Module (autolinked via expo-module.config.json).
+
+apply plugin: 'com.android.library'
+apply plugin: 'kotlin-android'
+apply plugin: 'maven-publish'
+
+group = 'com.binu.translate'
+version = '0.1.0'
+
+def expoModulesCorePlugin = new File(project(':expo-modules-core').projectDir.absolutePath, 'ExpoModulesCorePlugin.gradle')
+apply from: expoModulesCorePlugin
+applyKotlinExpoModulesCorePlugin()
+useCoreDependencies()
+useExpoPublishing()
+
+android {
+    namespace 'com.binu.translate'
+    compileSdkVersion safeExtGet('compileSdkVersion', 35)
+
+    defaultConfig {
+        minSdkVersion safeExtGet('minSdkVersion', 24)
+        targetSdkVersion safeExtGet('targetSdkVersion', 35)
+    }
+
+    kotlinOptions {
+        jvmTarget = '17'
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    implementation project(':expo-modules-core')
+    // 언어팩(언어당 약 30MB)은 앱에 넣지 않고 처음 켤 때 받는다. 새 권한 없음(INTERNET 은 이미 있다).
+    implementation 'com.google.mlkit:translate:17.0.3'
+}

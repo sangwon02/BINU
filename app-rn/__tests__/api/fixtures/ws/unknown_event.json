@@ -1,0 +1,6 @@
+{
+  "type": "future_event_xyz",
+  "ts": "2026-06-24T10:00:00+00:00",
+  "some_field": "value",
+  "nested": { "a": 1 }
+}

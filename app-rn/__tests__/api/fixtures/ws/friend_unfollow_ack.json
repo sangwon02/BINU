@@ -1,0 +1,6 @@
+{
+  "type": "friend_unfollow_ack",
+  "ts": "2026-06-24T10:00:00+00:00",
+  "to": "bob",
+  "status": "UNFOLLOWED"
+}

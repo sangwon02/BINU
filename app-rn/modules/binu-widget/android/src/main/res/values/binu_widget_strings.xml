@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 위젯의 고정 문구. 마스티콘 대사는 shared/res/raw/masticon_lines.json 에 있다. -->
+<resources>
+    <string name="binu_widget_label">BINU 편지</string>
+    <string name="binu_widget_description">마스티콘이 편지가 오면 알려줘요</string>
+    <string name="binu_widget_letters_label">편지</string>
+    <string name="binu_widget_schedule_label">일정</string>
+    <string name="binu_widget_open">열기</string>
+    <string name="binu_widget_later">나중에</string>
+    <string name="binu_widget_character_desc">마스티콘 — 누르면 미니게임</string>
+
+    <!-- 미니게임 "버그 막기" -->
+    <string name="binu_game_score">점수 %1$02d</string>
+    <string name="binu_game_best">최고 %1$02d</string>
+    <string name="binu_game_fire">발사</string>
+    <string name="binu_game_again">다시</string>
+    <string name="binu_game_quit">그만</string>
+    <string name="binu_game_left">왼쪽</string>
+    <string name="binu_game_right">오른쪽</string>
+    <string name="binu_game_msg_start">버그를 막아!</string>
+    <string name="binu_game_msg_hit">명중!</string>
+    <string name="binu_game_msg_miss">빗나갔어</string>
+    <string name="binu_game_msg_move">조준 중…</string>
+    <string name="binu_game_msg_over">뚫렸어…</string>
+    <string name="binu_game_msg_fast">빨라진다!</string>
+</resources>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  4×2 위젯. 최소 크기는 안드로이드 칸 공식(70 × n − 30dp)의 4×2 = 250 × 110dp.
+  updatePeriodMillis(30분, 최소값)는 백업일 뿐이다 — 실제 갱신은 앱 · FCM · 시간대 경계 알람이 한다.
+-->
+<appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
+    android:description="@string/binu_widget_description"
+    android:initialLayout="@layout/widget_masticon"
+    android:minWidth="250dp"
+    android:minHeight="110dp"
+    android:minResizeWidth="250dp"
+    android:minResizeHeight="110dp"
+    android:previewLayout="@layout/widget_masticon"
+    android:resizeMode="horizontal|vertical"
+    android:targetCellWidth="4"
+    android:targetCellHeight="2"
+    android:updatePeriodMillis="1800000"
+    android:widgetCategory="home_screen" />

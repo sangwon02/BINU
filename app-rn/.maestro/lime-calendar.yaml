@@ -1,0 +1,65 @@
+# 라임이 — 프로토타입 장면 2(약속 합의 → 캘린더). 한 기기로 돈다: 데모 대본 엔진이 글만 보고 판정한다.
+#
+# 순서: 로그인 → 설정 ‘라임이 (AI)’ 제목 7번 → 엔진 ‘대본’ → 첫 대화 → 헤더 AI 켜기(처음이면 안내 시트 ‘켜기’)
+#       → 데모 세 줄 보내기 → “!” → 라임이 말 → 카드 → 넣기 → 토스트 → 캘린더 탭에 일정.
+# 준비: login.yaml 과 같고, 계정에 일반 대화가 하나 이상 있어야 한다. `npm run verify` 에서는 돌지 않는다.
+appId: com.klstudio.binu
+env:
+  USERNAME: e2e_user
+  PASSWORD: e2e_pass
+---
+- runFlow: login.yaml
+- tapOn:
+    id: 'chats-settings'
+- repeat:
+    times: 7
+    commands:
+      - tapOn:
+          id: 'settings-lime-title'
+- tapOn:
+    id: 'settings-lime-engine-scripted'
+- tapOn:
+    id: 'settings-back'
+- tapOn:
+    id: 'conversation-.*'
+- tapOn:
+    id: 'chat-header-ai'
+- runFlow:
+    when:
+      visible:
+        id: 'lime-intro-confirm'
+    commands:
+      - tapOn:
+          id: 'lime-intro-confirm'
+- runFlow:
+    file: subflows/lime-send.yaml
+    env:
+      LINE: '토요일 저녁 6시 어때?'
+- runFlow:
+    file: subflows/lime-send.yaml
+    env:
+      LINE: '좋아! 을지로 3가 어때?'
+- runFlow:
+    file: subflows/lime-send.yaml
+    env:
+      LINE: '좋아 그때 봐 ㅎㅎ'
+- extendedWaitUntil:
+    visible:
+      id: 'lime-say-bubble'
+    timeout: 15000
+- tapOn:
+    id: 'lime-say-bubble'
+- assertVisible:
+    id: 'lime-card-calendar'
+- tapOn:
+    id: 'lime-card-primary'
+- assertVisible:
+    id: 'lime-toast'
+- tapOn:
+    text: '뒤로'
+- tapOn:
+    id: 'tab-calendar'
+- assertVisible:
+    id: 'calendar-screen'
+- assertVisible:
+    text: '.*을지로 3가.*|.*캡디고.*|.*약속.*'

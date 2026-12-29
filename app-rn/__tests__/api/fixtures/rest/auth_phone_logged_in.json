@@ -1,0 +1,9 @@
+{
+  "status": "LOGGED_IN",
+  "access_token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1eGU5OXBvMnMxcDZ4In0.signature",
+  "token_type": "bearer",
+  "expires_in_minutes": 43200,
+  "username": "uxe99po2s1p6x",
+  "nickname": "Alice",
+  "handle": "user_vrp47j"
+}

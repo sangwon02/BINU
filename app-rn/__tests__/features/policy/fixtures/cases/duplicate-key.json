@@ -1,0 +1,1 @@
+{"file": "duplicate-key.md", "meta": {"이름": "첫 이름", "직군": "회사원", "버전": 3}, "cards": [{"id": "my-01", "title": "카드 하나", "rule": "하지 않는다", "violate": ["예문"], "allow": [], "line": 8}], "items": [], "skipped": [], "errors": []}

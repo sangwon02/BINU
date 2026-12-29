@@ -1,0 +1,10 @@
+{
+  "kind": "signal",
+  "signal_type": "delete",
+  "local_id": "f0e1d2c3-4b5a-6789-0abc-def012345678",
+  "local_message_id": "1b9d6bcd-bbfd-4b2d-9b5d-ab8dfbbd4bed",
+  "room_id": "r_1a2b3c4d",
+  "conversation_id": "r_1a2b3c4d",
+  "sender": "alice",
+  "ts": "2026-06-24T10:01:00+00:00"
+}

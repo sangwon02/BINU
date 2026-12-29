@@ -1,0 +1,51 @@
+// modules/binu-identity/android/build.gradle
+//
+// BINU identity provider · Android Keystore backed Ed25519 (PROTOCOL_SPEC § 3.2).
+// This is an Expo Module (config plugin auto-links via expo-module.config.json).
+
+apply plugin: 'com.android.library'
+apply plugin: 'kotlin-android'
+apply plugin: 'maven-publish'
+
+group = 'com.binu.identity'
+version = '0.1.0'
+
+def expoModulesCorePlugin = new File(project(':expo-modules-core').projectDir.absolutePath, 'ExpoModulesCorePlugin.gradle')
+apply from: expoModulesCorePlugin
+applyKotlinExpoModulesCorePlugin()
+useCoreDependencies()
+useExpoPublishing()
+
+android {
+    namespace 'com.binu.identity'
+    compileSdkVersion safeExtGet('compileSdkVersion', 35)
+
+    defaultConfig {
+        // API 26+ · AES-256-GCM in AndroidKeyStore (KeyProperties.BLOCK_MODE_GCM).
+        // API 28+ (Build.VERSION_CODES.P) · StrongBox best-effort (setIsStrongBoxBacked).
+        // Ed25519 signing / X25519 DH are done in-process via Tink; the seed is
+        // decrypted only for the duration of one op, then zero-filled.
+        minSdkVersion safeExtGet('minSdkVersion', 26)
+        targetSdkVersion safeExtGet('targetSdkVersion', 35)
+    }
+
+    kotlinOptions {
+        jvmTarget = '17'
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    implementation project(':expo-modules-core')
+    // Google Tink · audited Ed25519 / X25519 primitives (Apache 2.0).
+    // The seed at rest is wrapped by an AES-256-GCM key held in AndroidKeyStore
+    // via standard JCA (javax.crypto.KeyGenerator + KeyStore.getInstance("AndroidKeyStore")) —
+    // the abandoned androidx.security:security-crypto is intentionally NOT used
+    // (its Tink primitives clash with Samsung's crypto stack on One UI 6, causing
+    // EncryptedSharedPreferences.create to throw on Galaxy A24 · see BinuIdentityModule KDoc).
+    implementation 'com.google.crypto.tink:tink-android:1.13.0'
+}

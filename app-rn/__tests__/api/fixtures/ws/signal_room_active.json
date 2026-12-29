@@ -1,0 +1,9 @@
+{
+  "type": "signal",
+  "ts": "2026-06-24T10:00:00+00:00",
+  "signal_type": "room_active",
+  "room": "r_1a2b3c4d",
+  "room_id": "r_1a2b3c4d",
+  "conversation_id": "r_1a2b3c4d",
+  "sender": "alice"
+}

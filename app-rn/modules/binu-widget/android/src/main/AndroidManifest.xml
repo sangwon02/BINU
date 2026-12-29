@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <application>
+        <!-- 홈 화면 위젯. 시간대 장면 · 버튼("나중에") · 다음 장면 예약을 여기서 받는다. -->
+        <receiver
+            android:name="com.binu.widget.MasticonWidgetProvider"
+            android:exported="false"
+            android:label="@string/binu_widget_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/binu_widget_info" />
+        </receiver>
+
+        <!--
+          2026-11-09: 메시지 알림은 앱 안 배너와 OS 알림뿐이다 — 푸시로 위젯에 편지 +1 하던
+          LetterPushReceiver 등록을 뺐다(아이폰 알림 확장과 함께). 클래스 파일은 남아 있지만 불리지 않는다.
+        -->
+    </application>
+</manifest>

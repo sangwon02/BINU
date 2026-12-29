@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  폭발의 아랫반쪽(픽셀 4–7줄)을 칸 위쪽(0–3줄)에 — 두 줄 사이(반 줄)에 걸쳤을 때의 아래 칸.
+  윗반쪽은 8×8 뷰포트 밖으로 밀려 잘리고, 위 칸의 `game_boom_upper` 가 이어 그린다.
+  경로는 `game_boom.xml` 그대로다.
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="8"
+    android:viewportHeight="8">
+    <!-- 뷰포트 밖으로 밀어낸 반쪽이 그려지지 않게 8×8 로 자른다. -->
+    <clip-path android:pathData="M0,0h8v8h-8z" />
+    <group android:translateY="-4">
+        <path android:fillColor="#FFD84A" android:pathData="M0,0h1v1h-1zM4,0h1v1h-1zM7,0h1v1h-1zM1,1h1v1h-1zM4,1h1v1h-1zM6,1h1v1h-1zM2,2h1v1h-1zM6,2h1v1h-1zM0,3h2v1h-2zM3,3h2v1h-2zM7,3h1v1h-1zM3,4h2v1h-2zM6,4h2v1h-2zM1,5h1v1h-1zM6,5h1v1h-1zM0,6h1v1h-1zM2,6h1v1h-1zM5,6h1v1h-1zM0,7h1v1h-1zM4,7h1v1h-1zM7,7h1v1h-1z" />
+    </group>
+</vector>

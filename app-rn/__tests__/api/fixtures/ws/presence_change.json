@@ -1,0 +1,8 @@
+{
+  "type": "presence_change",
+  "ts": "2026-06-24T10:00:00+00:00",
+  "scope": "friends",
+  "user": "bob",
+  "name": "Bob",
+  "status": "online"
+}

@@ -1,0 +1,12 @@
+{
+  "name": "binu-share-intake",
+  "version": "0.1.0",
+  "description": "BINU share-sheet photo intake (Android SEND · iOS share extension inbox)",
+  "main": "index.ts",
+  "private": true,
+  "peerDependencies": {
+    "expo": "*",
+    "expo-modules-core": "*",
+    "react-native": "*"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "platforms": ["ios", "android"],
+  "ios": {
+    "modules": ["BinuNearbyModule"]
+  },
+  "android": {
+    "modules": ["com.binu.nearby.BinuNearbyModule"]
+  }
+}

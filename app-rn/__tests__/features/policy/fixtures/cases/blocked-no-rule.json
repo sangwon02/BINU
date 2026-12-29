@@ -1,0 +1,1 @@
+{"file": "blocked-no-rule.md", "meta": {"이름": "규칙 없음", "직군": "기타", "버전": 1}, "cards": [], "items": [{"section": "now", "kind": "term", "term": "블루문계획", "line": 12}], "skipped": [{"line": 4, "message": "'규칙:' 줄이 없어요"}, {"line": 8, "message": "'규칙:' 줄이 없어요"}, {"line": 13, "message": "너무 짧아서 아무 대화에나 걸릴 단어예요"}], "errors": [{"line": 0, "message": "지킬 내용이 적힌 줄이 없어요."}]}

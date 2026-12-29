@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 미니게임 적 "버그" — 마스티콘이 막아야 하는 것. 8×8 픽셀. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="8"
+    android:viewportHeight="8">
+    <path android:fillColor="#FF6B5B" android:pathData="M1,1h1v1h-1zM6,1h1v1h-1zM2,2h4v1h-4zM1,3h2v1h-2zM5,3h2v1h-2zM0,4h8v1h-8zM0,5h1v1h-1zM2,5h4v1h-4zM7,5h1v1h-1zM2,6h1v1h-1zM5,6h1v1h-1zM1,7h1v1h-1zM6,7h1v1h-1z" />
+</vector>

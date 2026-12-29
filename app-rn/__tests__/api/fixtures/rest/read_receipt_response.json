@@ -1,0 +1,9 @@
+{
+  "message_id": 42,
+  "conversation_id": "r_1a2b3c4d",
+  "username": "bob",
+  "device_id": null,
+  "status": "read",
+  "read_at": "2026-06-24T10:05:00+00:00",
+  "updated_at": "2026-06-24T10:05:00+00:00"
+}

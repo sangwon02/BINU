@@ -1,0 +1,12 @@
+{
+  "request_id": 42,
+  "message_id": 1001,
+  "conversation_id": "r_1a2b3c4d",
+  "requester_username": "bob",
+  "owner_username": "alice",
+  "status": "pending",
+  "requested_at": "2026-06-24T10:00:00+00:00",
+  "resolved_at": null,
+  "message_access_status": "waiting_approval",
+  "todo": "Protected media binary delivery is not implemented yet; approval workflow is metadata-only."
+}

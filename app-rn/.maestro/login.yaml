@@ -1,0 +1,52 @@
+# Core auth smoke: cold launch (logged out) -> welcome -> phone + code -> land on Chats.
+# Also reused as a sub-flow by send-message.yaml and add-friend.yaml.
+#
+# 2026-10-27: login is phone number + SMS code (no password). A registered number
+# signs in as soon as the 6-digit code is verified; an unknown number goes to
+# terms -> name (sign-up), which this smoke does not cover.
+#
+# Phase-6 prerequisites:
+#   - Debug/dev build installed on an emulator/simulator (appId below).
+#   - FastAPI server reachable at the build's `extra.serverBaseUrl`, with an
+#     account already registered for ${PHONE}, and SMS in mock mode with
+#     BINU_EXPOSE_DEV_SMS_CODE set — the app auto-fills `dev_code` into the code
+#     field, so no code is typed here; the flow taps '확인' to verify it.
+#   - Module state is irrelevant here (normal, non-secret flow); the dev build's
+#     default FakeModuleSession is fine.
+appId: com.klstudio.binu
+env:
+  PHONE: '01000000001'
+---
+# Fresh, logged-out start so index.tsx redirects to the welcome screen.
+- launchApp:
+    clearState: true
+# Splash holds until storage hydration completes — wait it out generously.
+- extendedWaitUntil:
+    visible:
+      id: 'welcome-login'
+    timeout: 15000
+- tapOn:
+    id: 'welcome-login'
+- assertVisible:
+    id: 'verify-phone-send-code'
+- tapOn:
+    id: 'verify-phone-phone'
+- inputText: '${PHONE}'
+- hideKeyboard
+- tapOn:
+    id: 'verify-phone-send-code'
+# dev_code autofill -> tap '확인' -> session -> (auth) layout redirects to Chats.
+- extendedWaitUntil:
+    visible:
+      id: 'verify-phone-verify'
+      enabled: true
+    timeout: 15000
+- tapOn:
+    id: 'verify-phone-verify'
+# Allow time for the request + verify round-trips and navigation.
+- extendedWaitUntil:
+    visible:
+      id: 'tab-chats'
+    timeout: 15000
+- assertVisible:
+    id: 'chats-search'

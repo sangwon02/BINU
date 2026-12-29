@@ -1,0 +1,35 @@
+{
+  "cli": {
+    "version": ">= 12.0.0",
+    "appVersionSource": "remote"
+  },
+  "build": {
+    "development": {
+      "developmentClient": true,
+      "distribution": "internal",
+      "channel": "development"
+    },
+    "preview": {
+      "distribution": "internal",
+      "channel": "preview"
+    },
+    "dev": {
+      "distribution": "store",
+      "channel": "dev",
+      "autoIncrement": true,
+      "env": {
+        "APP_VARIANT": "development",
+        "EXPO_PUBLIC_SERVER_BASE_URL": "https://dev.example.com",
+        "EXPO_PUBLIC_SERVER_WS_URL": "wss://dev.example.com"
+      }
+    },
+    "production": {
+      "channel": "production",
+      "autoIncrement": true
+    }
+  },
+  "submit": {
+    "production": {},
+    "dev": {}
+  }
+}

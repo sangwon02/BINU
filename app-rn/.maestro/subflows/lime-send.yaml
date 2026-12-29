@@ -1,0 +1,12 @@
+# 라임이 흐름의 한 줄 보내기 — `LINE` 을 입력창에 쓰고 보낸다(lime-calendar · lime-travel 이 부른다).
+# 혼자 돌면 안 되는 조각이라 subflows/ 에 둔다 — config.yaml 의 '*.yaml' 은 하위 폴더를 보지 않는다.
+appId: com.klstudio.binu
+---
+- tapOn:
+    id: '.*-input'
+- inputText: '${LINE}'
+- hideKeyboard
+- tapOn:
+    id: '.*-send'
+- assertVisible:
+    text: '${LINE}'

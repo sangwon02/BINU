@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "nameMaxChars": 4,
+  "lines": [
+    { "id": "signed-out", "priority": 100, "when": { "signedIn": false }, "say": ["BINU에 들어와 줘", "로그인하면 편지를 알려줄게"] },
+
+    { "id": "event.now", "priority": 75, "when": { "eventNow": true }, "say": ["지금 약속 시간이야!", "{event}"], "pose": "peek", "cue": "excl" },
+    { "id": "event.now-2", "priority": 75, "when": { "eventNow": true }, "say": ["늦지 않게 가자!", "{event}"], "pose": "peek", "cue": "excl" },
+    { "id": "event.soon.place", "priority": 73, "when": { "eventWithinMin": 10, "eventPlace": true }, "say": ["곧 나가야 해!", "{eventPlace}"], "pose": "peek", "cue": "excl" },
+    { "id": "event.soon", "priority": 72, "when": { "eventWithinMin": 10 }, "say": ["곧 나가야 해!", "{event}"], "pose": "peek", "cue": "excl" },
+    { "id": "event.hour.place", "priority": 66, "when": { "eventWithinMin": 60, "eventPlace": true }, "say": ["{eventIn} 뒤 약속!", "{eventPlace}"], "pose": "stand", "cue": "clock" },
+    { "id": "event.hour", "priority": 65, "when": { "eventWithinMin": 60 }, "say": ["{eventIn} 뒤 약속!", "{event}"], "pose": "stand", "cue": "clock" },
+    { "id": "event.today", "priority": 29, "when": { "eventToday": true, "eventNow": false }, "say": ["{eventAt} 약속!", "{event}"], "pose": "stand", "cue": "clock" },
+
+    { "id": "letter.unread", "priority": 61, "when": { "letter": true, "waitedMin": 30 }, "say": ["안 읽은 편지 {count}통", "천천히 봐도 돼"], "pose": "sleep", "cue": "zz" },
+    { "id": "letter.new-many", "priority": 52, "when": { "letter": true, "lettersMin": 2 }, "say": ["편지가 {count}통이나!", "방금 건 {name}한테서"], "pose": "peek", "cue": "excl" },
+    { "id": "letter.new", "priority": 51, "when": { "letter": true }, "say": ["편지 왔어!", "방금 건 {name}한테서"], "pose": "peek", "cue": "excl" },
+    { "id": "letter.read", "priority": 58, "when": { "letter": false, "readWithinMin": 5 }, "say": ["편지 다 읽었다!", "답장은 천천히 해도 돼"], "pose": "hop", "cue": "spark" },
+
+    { "id": "date.new-year", "priority": 30, "when": { "letter": false, "date": ["01-01"] }, "say": ["새해 복 많이 받아!", "올해도 잘 부탁해"] },
+    { "id": "date.independence", "priority": 30, "when": { "letter": false, "date": ["03-01"] }, "say": ["오늘은 삼일절", "태극기 달았어?"] },
+    { "id": "date.valentine", "priority": 30, "when": { "letter": false, "date": ["02-14"] }, "say": ["발렌타인데이!", "초콜릿 대신 편지 어때?"] },
+    { "id": "date.children", "priority": 30, "when": { "letter": false, "date": ["05-05"] }, "say": ["오늘은 어린이날!", "마음만은 어린이"] },
+    { "id": "date.liberation", "priority": 30, "when": { "letter": false, "date": ["08-15"] }, "say": ["오늘은 광복절", "태극기 달았어?"] },
+    { "id": "date.foundation", "priority": 30, "when": { "letter": false, "date": ["10-03"] }, "say": ["오늘은 개천절", "하늘이 열린 날이야"] },
+    { "id": "date.hangul", "priority": 30, "when": { "letter": false, "date": ["10-09"] }, "say": ["오늘은 한글날!", "나도 한글로 말해"] },
+    { "id": "date.halloween", "priority": 30, "when": { "letter": false, "date": ["10-31"] }, "say": ["해피 할로윈!", "사탕 안 주면 장난칠 거야"] },
+    { "id": "date.christmas-eve", "priority": 30, "when": { "letter": false, "date": ["12-24"], "scene": ["evening", "night"] }, "say": ["내일은 크리스마스!", "산타 기다리는 중"] },
+    { "id": "date.christmas", "priority": 30, "when": { "letter": false, "date": ["12-25"] }, "say": ["메리 크리스마스!", "선물은 편지로 줘"] },
+    { "id": "date.year-end", "priority": 30, "when": { "letter": false, "date": ["12-31"] }, "say": ["올해도 수고했어", "내년에도 같이 있자"] },
+
+    { "id": "night", "priority": 28, "when": { "letter": false, "hours": [0, 5] }, "say": ["아직 안 잤어?", "편지는 내일 봐도 돼"], "pose": "sleep", "cue": "zz" },
+
+    { "id": "greet.mon", "priority": 21, "when": { "letter": false, "weekday": [1] }, "say": ["월요일 시작!", "이번 주도 천천히 가자"], "pose": "stand" },
+    { "id": "greet.tue", "priority": 21, "when": { "letter": false, "weekday": [2] }, "say": ["화요일도 잘 버티는 중", "물 한 잔 마셨어?"], "pose": "stand" },
+    { "id": "greet.wed", "priority": 21, "when": { "letter": false, "weekday": [3] }, "say": ["벌써 수요일!", "한 주의 반을 넘었어"], "pose": "stand" },
+    { "id": "greet.thu", "priority": 21, "when": { "letter": false, "weekday": [4] }, "say": ["내일이면 금요일", "조금만 더 힘내자"], "pose": "stand" },
+    { "id": "greet.fri", "priority": 21, "when": { "letter": false, "weekday": [5] }, "say": ["불금이다!", "주말까지 조금만 더"], "pose": "stand" },
+    { "id": "greet.sat", "priority": 21, "when": { "letter": false, "weekday": [6] }, "say": ["주말이다!", "오늘은 편지 쉬어도 돼"], "pose": "stand" },
+    { "id": "greet.sun", "priority": 21, "when": { "letter": false, "weekday": [7] }, "say": ["내일 월요일이라니", "오늘은 푹 쉬자"], "pose": "stand" }
+  ]
+}

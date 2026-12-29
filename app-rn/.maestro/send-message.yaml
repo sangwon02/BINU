@@ -1,0 +1,41 @@
+# Core chat smoke: login -> open the first conversation (normal room) ->
+# type + send a text message -> verify the bubble renders -> back to the list.
+#
+# Phase-6 prerequisites: everything in login.yaml, PLUS the seeded account must
+# have >=1 existing conversation so a `conversation-*` row is present in the list.
+#
+# Selector note: the chat composer input, send button, and header back button do
+# NOT yet expose testIDs, so this flow falls back to their placeholder /
+# accessibilityLabel text ("메시지 입력", "전송", "뒤로"). See the testID gap
+# report — once those land, switch to id: chat-input / chat-send / chat-back.
+appId: com.klstudio.binu
+env:
+  PHONE: '01000000001'
+  MESSAGE: 'maestro e2e ping'
+---
+- runFlow: login.yaml
+- assertVisible:
+    id: 'chats-search'
+# Open the first conversation row (testID = conversation-<id>; regex-matched).
+- tapOn:
+    id: 'conversation-.*'
+# Normal-room thread. Focus the composer via its placeholder/aria text.
+- extendedWaitUntil:
+    visible:
+      text: '메시지 입력'
+    timeout: 10000
+- tapOn:
+    text: '메시지 입력'
+- inputText: '${MESSAGE}'
+- hideKeyboard
+# Send button — matched by its accessibilityLabel.
+- tapOn:
+    text: '전송'
+# The optimistic bubble should render the sent text.
+- assertVisible:
+    text: '${MESSAGE}'
+# Header back -> chats list (matched by the back button's accessibilityLabel).
+- tapOn:
+    text: '뒤로'
+- assertVisible:
+    id: 'chats-search'

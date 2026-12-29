@@ -1,0 +1,23 @@
+{
+  "type": "my_rooms",
+  "ts": "2026-06-24T10:00:00+00:00",
+  "rooms": ["r_1a2b3c4d"],
+  "rooms_info": [
+    {
+      "id": "r_1a2b3c4d",
+      "name": "Alice",
+      "conversation_type": "normal",
+      "members": [
+        { "username": "alice", "nickname": "Alice" },
+        { "username": "bob", "nickname": "Bob" }
+      ],
+      "member_count": 2,
+      "last": {
+        "text": "hello world",
+        "from": "alice",
+        "kind": "msg",
+        "ts": "2026-06-24T10:00:00+00:00"
+      }
+    }
+  ]
+}

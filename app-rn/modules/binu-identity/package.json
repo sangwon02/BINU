@@ -1,0 +1,12 @@
+{
+  "name": "binu-identity",
+  "version": "0.1.0",
+  "description": "BINU identity keypair provider · Android Keystore · iOS Keychain (PROTOCOL_SPEC § 3)",
+  "main": "index.ts",
+  "private": true,
+  "peerDependencies": {
+    "expo": "*",
+    "expo-modules-core": "*",
+    "react-native": "*"
+  }
+}

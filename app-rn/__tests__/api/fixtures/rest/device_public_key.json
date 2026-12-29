@@ -1,0 +1,6 @@
+{
+  "device_id": "dev_1a2b3c4d",
+  "user_id": "alice",
+  "device_enc_public_key": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEeYlT5+gTT988E59j0/vMwlKii2ylBZ5hg3SoEjEkDz/IMmeuxyXhi2YXbDaF0SVyAaZwM4GVhaIqKWNQFZrnCw==",
+  "phone_binding_public_key": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEeYlT5+gTT988E59j0/vMwlKii2ylBZ5hg3SoEjEkDz/IMmeuxyXhi2YXbDaF0SVyAaZwM4GVhaIqKWNQFZrnCw=="
+}

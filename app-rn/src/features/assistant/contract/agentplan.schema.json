@@ -1,0 +1,166 @@
+{
+  "anyOf": [
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "i",
+        "r"
+      ],
+      "properties": {
+        "i": {
+          "type": "integer",
+          "enum": [
+            0
+          ]
+        },
+        "r": {
+          "type": "string",
+          "enum": [
+            "casual_chat",
+            "no_place",
+            "no_travel",
+            "not_attending",
+            "nothing_to_flag",
+            "past_or_cancelled",
+            "question_only",
+            "quote_or_forward",
+            "time_expression",
+            "unsupported_language",
+            "vague_plan"
+          ]
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "i",
+        "p",
+        "t"
+      ],
+      "properties": {
+        "i": {
+          "type": "integer",
+          "enum": [
+            1
+          ]
+        },
+        "p": {
+          "type": "string",
+          "enum": [
+            "same",
+            "new"
+          ]
+        },
+        "s": {
+          "type": "string",
+          "enum": [
+            "no_travel",
+            "no_place",
+            "not_attending"
+          ]
+        },
+        "t": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 2,
+          "items": {
+            "anyOf": [
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "n",
+                  "in"
+                ],
+                "properties": {
+                  "n": {
+                    "type": "string",
+                    "enum": [
+                      "sch"
+                    ]
+                  },
+                  "in": {
+                    "type": "string",
+                    "enum": [
+                      "cancel",
+                      "confirm",
+                      "propose",
+                      "reschedule"
+                    ]
+                  },
+                  "d": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 40
+                    },
+                    "minItems": 2,
+                    "maxItems": 2
+                  },
+                  "h": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 40
+                    },
+                    "minItems": 2,
+                    "maxItems": 2
+                  },
+                  "l": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 40
+                    },
+                    "minItems": 2,
+                    "maxItems": 2
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "n",
+                  "tr",
+                  "dst"
+                ],
+                "properties": {
+                  "n": {
+                    "type": "string",
+                    "enum": [
+                      "app1"
+                    ]
+                  },
+                  "tr": {
+                    "type": "string",
+                    "enum": [
+                      "confirm",
+                      "context"
+                    ]
+                  },
+                  "dst": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 40
+                    },
+                    "minItems": 2,
+                    "maxItems": 2
+                  }
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

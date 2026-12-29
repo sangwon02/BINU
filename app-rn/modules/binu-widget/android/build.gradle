@@ -1,0 +1,54 @@
+// modules/binu-widget/android/build.gradle
+//
+// BINU 홈 화면 위젯 · 마스티콘이 편지(새 메시지) 도착을 알려 준다.
+// Expo Module (autolinked via expo-module.config.json). 위젯 receiver · 리소스는 이 라이브러리의
+// AndroidManifest · res 가 앱에 그대로 병합된다 — `android/` 가 CNG 산출물이라 앱 쪽을
+// 직접 고칠 수 없기 때문이다.
+
+apply plugin: 'com.android.library'
+apply plugin: 'kotlin-android'
+apply plugin: 'maven-publish'
+
+group = 'com.binu.widget'
+version = '0.1.0'
+
+def expoModulesCorePlugin = new File(project(':expo-modules-core').projectDir.absolutePath, 'ExpoModulesCorePlugin.gradle')
+apply from: expoModulesCorePlugin
+applyKotlinExpoModulesCorePlugin()
+useCoreDependencies()
+useExpoPublishing()
+
+android {
+    namespace 'com.binu.widget'
+    compileSdkVersion safeExtGet('compileSdkVersion', 35)
+
+    defaultConfig {
+        // safeExtGet 은 앱의 minSdk(24)를 따른다. 레이아웃 XML 의 폰트 리소스(@font/…)와 autoSize 는
+        // 26+ 에서만 먹고, 그 아래에서는 기본 글꼴 · 고정 크기로 그려진다 — 깨지지는 않는다.
+        minSdkVersion safeExtGet('minSdkVersion', 26)
+        targetSdkVersion safeExtGet('targetSdkVersion', 35)
+    }
+
+    sourceSets {
+        // 마스티콘 대사(raw/masticon_lines.json)는 iOS 위젯도 같은 파일을 쓴다 — 플랫폼 폴더 밖에 둔다.
+        main.res.srcDirs += ['../shared/res']
+    }
+
+    kotlinOptions {
+        jvmTarget = '17'
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    implementation project(':expo-modules-core')
+
+    // 미니게임 규칙을 골든 벡터로 확인하는 JVM 단위 테스트(InvaderGameTest).
+    // 안드로이드의 org.json 은 JVM 테스트에서 빈 껍데기라, 진짜 구현을 테스트에만 넣는다.
+    testImplementation 'junit:junit:4.13.2'
+    testImplementation 'org.json:json:20231013'
+}

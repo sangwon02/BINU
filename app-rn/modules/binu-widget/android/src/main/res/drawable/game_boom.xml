@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 명중 폭발. 8×8 픽셀. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="8"
+    android:viewportHeight="8">
+    <path android:fillColor="#FFD84A" android:pathData="M0,0h1v1h-1zM4,0h1v1h-1zM7,0h1v1h-1zM1,1h1v1h-1zM4,1h1v1h-1zM6,1h1v1h-1zM2,2h1v1h-1zM6,2h1v1h-1zM0,3h2v1h-2zM3,3h2v1h-2zM7,3h1v1h-1zM3,4h2v1h-2zM6,4h2v1h-2zM1,5h1v1h-1zM6,5h1v1h-1zM0,6h1v1h-1zM2,6h1v1h-1zM5,6h1v1h-1zM0,7h1v1h-1zM4,7h1v1h-1zM7,7h1v1h-1z" />
+</vector>

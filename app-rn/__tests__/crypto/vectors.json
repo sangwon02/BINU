@@ -1,0 +1,76 @@
+{
+  "_comment": "Canonical golden vectors for crypto @noble port. Generated independently (Node builtin crypto cross-checks @noble). Source of truth: app/.../crypto/*.kt. Wire format FROZEN.",
+  "messageCrypto": {
+    "key_hex": "0101010101010101010101010101010101010101010101010101010101010101",
+    "cases": [
+      {
+        "name": "ascii hello",
+        "nonce_hex": "020202020202020202020202",
+        "plaintext_utf8": "hello",
+        "ciphertext_body_b64": "b7OlJSUCYwtZ7fA+dwycA4aL9zrt",
+        "body_nonce_b64": "AgICAgICAgICAgIC",
+        "ct_with_tag_hex": "6fb3a5252502630b59edf03e770c9c03868bf73aed"
+      },
+      {
+        "name": "empty plaintext",
+        "nonce_hex": "020202020202020202020202",
+        "plaintext_utf8": "",
+        "ciphertext_body_b64": "sTR+mLiGTktdc10WXbtcOw==",
+        "body_nonce_b64": "AgICAgICAgICAgIC",
+        "ct_with_tag_hex": "b1347e98b8864e4b5d735d165dbb5c3b"
+      },
+      {
+        "name": "utf8 multibyte",
+        "nonce_hex": "090909090909090909090909",
+        "plaintext_utf8": "안녕 BINU 🔐",
+        "ciphertext_body_b64": "KJqvJUulJoM2Gh9vXkIRh3w4Am8p2lf98/b0393KmWs=",
+        "body_nonce_b64": "CQkJCQkJCQkJCQkJ",
+        "ct_with_tag_hex": "289aaf254ba52683361a1f6f5e4211877c38026f29da57fdf3f6f4dfddca996b"
+      }
+    ]
+  },
+  "cryptoUtils": {
+    "derive_input": "room-123",
+    "derived_key_hex": "1bb12b941e100e1e7f1310e4fa4b90602e1e7b5aaaa783a29f07fd0090156b8c",
+    "iv_hex": "070707070707070707070707",
+    "plaintext_utf8": "secret-dek",
+    "combined_b64": "BwcHBwcHBwcHBwcHsD3OsojuJx+QmkNaWHn1Rl3guO4eEzbv0GU="
+  },
+  "hkdf": {
+    "ikm_hex": "0303030303030303030303030303030303030303030303030303030303030303",
+    "salt_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+    "info_utf8": "room_key_wrap",
+    "okm_hex": "d23a964bf9e79159cd9ea8cd41e1f3c49d4d24b27c86a81619b74812d9d6856a"
+  },
+  "ecdh": {
+    "recipient_priv_hex": "00112233445566778899aabbccddeeff00112233445566778899aabbccddeeff",
+    "ephemeral_priv_hex": "fedcba9876543210fedcba9876543210fedcba9876543210fedcba9876543210",
+    "recipient_pub_uncompressed_hex": "04798953e7e8134fdf3c139f63d3fbccc252a28b6ca5059e618374a81231240f3fc83267aec725e18b66176c3685d1257201a67033819585a22a296350159ae70b",
+    "ephemeral_pub_uncompressed_hex": "04557b119063cf7ca9f131b4c4e36917e9b2c53f9799a2007e7bfec044be1ed54104197a1dc8a7f1430b8778c2904d448c7654b9dbb19d7190e49fe271537ca49e",
+    "shared_secret_x_hex": "8f83aa43431bf30a78bc2c5586bb863322a35a3ba9147fea01bf356d37748aae"
+  },
+  "ecies": {
+    "room_key_hex": "0505050505050505050505050505050505050505050505050505050505050505",
+    "nonce_hex": "060606060606060606060606",
+    "aes_key_hex": "86c572108c9404bf1ecb9556b70d0470aaef3946b21cada0f890520dc921051b",
+    "ct_with_tag_hex": "15d1b6eb7349dba013158c981e4afb59a2f169ec96be214b176875aae390b6837e36935be7140f86e0813487c87614ea",
+    "blob_hex": "04557b119063cf7ca9f131b4c4e36917e9b2c53f9799a2007e7bfec044be1ed54104197a1dc8a7f1430b8778c2904d448c7654b9dbb19d7190e49fe271537ca49e06060606060606060606060615d1b6eb7349dba013158c981e4afb59a2f169ec96be214b176875aae390b6837e36935be7140f86e0813487c87614ea",
+    "blob_len": 125
+  },
+  "fingerprint": {
+    "spki_prefix_hex": "3059301306072a8648ce3d020106082a8648ce3d030107034200",
+    "pub_uncompressed_hex": "04798953e7e8134fdf3c139f63d3fbccc252a28b6ca5059e618374a81231240f3fc83267aec725e18b66176c3685d1257201a67033819585a22a296350159ae70b",
+    "spki_der_hex": "3059301306072a8648ce3d020106082a8648ce3d03010703420004798953e7e8134fdf3c139f63d3fbccc252a28b6ca5059e618374a81231240f3fc83267aec725e18b66176c3685d1257201a67033819585a22a296350159ae70b",
+    "spki_der_b64": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEeYlT5+gTT988E59j0/vMwlKii2ylBZ5hg3SoEjEkDz/IMmeuxyXhi2YXbDaF0SVyAaZwM4GVhaIqKWNQFZrnCw==",
+    "fingerprint_hex": "ac8d72b176e37a363a47a7070d263ff6a28afa1c4b86ea8d048926c4e746fce6"
+  },
+  "ecdsa": {
+    "data_utf8": "binu-auth-challenge-0001",
+    "pub_uncompressed_hex": "04798953e7e8134fdf3c139f63d3fbccc252a28b6ca5059e618374a81231240f3fc83267aec725e18b66176c3685d1257201a67033819585a22a296350159ae70b",
+    "pub_spki_b64": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEeYlT5+gTT988E59j0/vMwlKii2ylBZ5hg3SoEjEkDz/IMmeuxyXhi2YXbDaF0SVyAaZwM4GVhaIqKWNQFZrnCw==",
+    "sig_der_hex": "3044022004c9636c085b06b39afe2d1c681e7ba2a6e883d2da91b980d2d9a28bfd04f0ac02201a876e47c37d8d8f9e19c3d4674f0300e52753189d1de3fbb845116519d296bc",
+    "sig_tampered_der_hex": "3044022004c9636c085b06b39afe2d1c681e7ba2a6e883d2da91b980d2d9a28bfd04f0ac02201a876e47c37d8d8f9e19c3d4674f0300e52753189d1de3fbb845116519d296bd",
+    "_sig_high_s_comment": "Same (data, key) as sig_der_hex but S replaced by n-S — a valid high-S signature (S > n/2). JCE/server signers do not low-S-normalize, so verify() MUST accept this (lowS:false). A low-S-only verifier rejects it.",
+    "sig_high_s_der_hex": "3045022004c9636c085b06b39afe2d1c681e7ba2a6e883d2da91b980d2d9a28bfd04f0ac022100e57891b73c82727161e63c2b98b0fcfed7bfa79509f9ba893b74b95de2908e95"
+  }
+}

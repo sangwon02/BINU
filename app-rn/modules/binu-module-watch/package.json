@@ -1,0 +1,12 @@
+{
+  "name": "binu-module-watch",
+  "version": "0.1.0",
+  "description": "BINU keeps the BLE module link awake while the app is in the background (Android foreground service)",
+  "main": "index.ts",
+  "private": true,
+  "peerDependencies": {
+    "expo": "*",
+    "expo-modules-core": "*",
+    "react-native": "*"
+  }
+}

@@ -1,0 +1,22 @@
+# Maestro workspace config — BINU RN core E2E flows (Phase-6).
+#
+# These flows are authored now but only EXECUTE in Phase-6: Maestro drives the
+# real installed app, so they need a debug/dev build on an emulator/simulator
+# plus a reachable FastAPI server with a seeded test account (see each flow's
+# header for per-flow prerequisites). They are NOT run by `npm run verify`.
+#
+# Run everything:        maestro test .maestro
+# Run one flow:          maestro test .maestro/login.yaml
+# Override the account:  maestro test -e PHONE=01012345678 .maestro
+#
+# Scope: only the already-merged, stable screens (auth/login, chats list, normal
+# chat room + send, friends + add-friend). Gate / secret-create / media flows are
+# added once those PRs land.
+flows:
+  - '*.yaml'
+executionOrder:
+  continueOnFailure: false
+  flowsOrder:
+    - login
+    - send-message
+    - add-friend

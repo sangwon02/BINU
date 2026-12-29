@@ -1,0 +1,8 @@
+{
+  "device_id": "dev_1a2b3c4d",
+  "user_id": "alice",
+  "device_name": "Pixel 8 (software module)",
+  "module_id": "software-dev_1a2b3c4d",
+  "module_public_key_fingerprint": "ac8d72b176e37a363a47a7070d263ff6a28afa1c4b86ea8d048926c4e746fce6",
+  "bound_at": "2026-06-24T10:00:00+00:00"
+}

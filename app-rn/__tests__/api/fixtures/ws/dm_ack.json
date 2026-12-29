@@ -1,0 +1,7 @@
+{
+  "type": "dm_ack",
+  "ts": "2026-06-24T10:00:00+00:00",
+  "room": "r_1a2b3c4d",
+  "to": "bob",
+  "status": "DELIVERED"
+}

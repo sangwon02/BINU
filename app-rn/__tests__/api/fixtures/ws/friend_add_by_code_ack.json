@@ -1,0 +1,7 @@
+{
+  "type": "friend_add_by_code_ack",
+  "ts": "2026-06-24T10:00:00+00:00",
+  "code": "ABCD1234",
+  "status": "ADDED",
+  "username": "bob"
+}

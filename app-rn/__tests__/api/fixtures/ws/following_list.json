@@ -1,0 +1,8 @@
+{
+  "type": "following_list",
+  "ts": "2026-06-24T10:00:00+00:00",
+  "following": [
+    { "username": "bob", "nickname": "Bob" },
+    { "username": "carol", "nickname": "Carol" }
+  ]
+}

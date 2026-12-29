@@ -1,0 +1,54 @@
+# 라임이 — 프로토타입 장면 4(이동 질문 → 버스 제안). 한 기기로 돈다: 데모 대본 엔진이 글만 보고 판정한다.
+#
+# 순서: 로그인 → 설정 ‘라임이 (AI)’ 제목 7번 → 엔진 ‘대본’ → 첫 대화 → 헤더 AI 켜기(처음이면 안내 시트 ‘켜기’)
+#       → 이동 질문 → 라임이 말 → 6초 뒤 접힘 → 작은 “!” → 카드 → 나중에.
+# login.yaml 이 앱 상태를 지우므로(clearState) AI 켜기 · 엔진 선택을 여기서 다시 한다. 규칙 엔진은 이동 질문에
+# 카드를 내지 않는다(no_travel). 준비: login.yaml 과 같고, 계정에 일반 대화가 하나 이상 있어야 한다.
+appId: com.klstudio.binu
+env:
+  USERNAME: e2e_user
+  PASSWORD: e2e_pass
+---
+- runFlow: login.yaml
+- tapOn:
+    id: 'chats-settings'
+- repeat:
+    times: 7
+    commands:
+      - tapOn:
+          id: 'settings-lime-title'
+- tapOn:
+    id: 'settings-lime-engine-scripted'
+- tapOn:
+    id: 'settings-back'
+- tapOn:
+    id: 'conversation-.*'
+- tapOn:
+    id: 'chat-header-ai'
+- runFlow:
+    when:
+      visible:
+        id: 'lime-intro-confirm'
+    commands:
+      - tapOn:
+          id: 'lime-intro-confirm'
+- runFlow:
+    file: subflows/lime-send.yaml
+    env:
+      LINE: '을지로 3가까지 얼마나 걸려'
+- extendedWaitUntil:
+    visible:
+      id: 'lime-say-bubble'
+    timeout: 15000
+- extendedWaitUntil:
+    visible:
+      id: 'companion-bang-mini'
+    timeout: 10000
+- tapOn:
+    id: 'companion-bang-mini'
+- assertVisible:
+    id: 'lime-card-travel'
+- tapOn:
+    id: 'lime-card-secondary'
+- assertNotVisible:
+    id: 'lime-card-travel'

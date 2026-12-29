@@ -1,0 +1,86 @@
+// BINU E2EE · Phase 1 wire format · Signal Protocol port
+// Source of truth: docs/PROTOCOL_SPEC.md § 12
+//
+// Version dispatch note: OuterEnvelope is wrapped by a 1-byte version prefix
+// on the wire (WIRE_VERSION_V1 = 0x01) so that the transport can dispatch on
+// the leading byte without decoding the protobuf. See codec.ts for details.
+
+syntax = "proto3";
+
+package binu.e2ee.v1;
+
+// § 12.3 · Outer envelope (server-visible)
+message OuterEnvelope {
+  uint32 version = 1;                  // 0x01 = signal_normal_v1
+  string recipient_id = 2;
+  uint64 timestamp = 3;
+  bytes  message_id = 4;               // 16B UUID
+  bytes  encrypted_sender_cert = 5;    // ECIES (§ 8.3)
+  bytes  inner_envelope = 6;           // Bytes (§ 12.4)
+  optional bytes delivery_token = 7;   // (§ 8.5)
+}
+
+// § 12.4 · Inner envelope (Sealed Sender payload)
+message InnerEnvelope {
+  oneof kind {
+    OneToOnePayload one_to_one = 1;
+    GroupPayload   group = 2;
+  }
+}
+
+message OneToOnePayload {
+  // First message (X3DH):
+  optional bytes  ek_pub = 1;                    // 32B
+  optional uint32 one_time_prekey_id = 2;
+
+  // All messages:
+  bytes  dh_pub = 3;                             // 32B
+  uint32 previous_counter = 4;
+  uint32 message_number = 5;
+  bytes  ciphertext = 6;                         // includes GCM tag
+}
+
+message GroupPayload {
+  string group_id = 1;
+  string sender_id = 2;                          // sealed sender · recipient needs it
+  uint32 message_number = 3;
+  bytes  ciphertext = 4;
+  bytes  signature = 5;                          // 64B Ed25519
+}
+
+// § 12.5 · Prekey bundle (server → Alice)
+message PreKeyBundle {
+  string user_id = 1;
+  bytes  identity_pub = 2;               // 32B Ed25519
+  bytes  signed_prekey_pub = 3;          // 32B X25519
+  bytes  signed_prekey_signature = 4;    // 64B Ed25519
+  optional bytes  one_time_prekey_pub = 5; // 32B X25519
+  optional uint32 one_time_prekey_id = 6;
+  uint64 signed_prekey_timestamp = 7;
+}
+
+// § 12.6 · Media body (encrypted inside envelope)
+message MediaBody {
+  string content_type = 1;
+  uint64 original_size = 2;
+  string attachment_id = 3;
+  bytes  digest = 4;                     // 32B SHA-256
+  bytes  media_key = 5;                  // 32B
+  bytes  media_nonce = 6;                // 12B
+  optional MediaThumbnail thumbnail = 7;
+  optional string caption = 8;
+}
+
+message MediaThumbnail {
+  bytes  inline_blob = 1;                // < 10KB inline
+  uint32 width = 2;
+  uint32 height = 3;
+}
+
+// § 12.7 · Sender certificate (sealed inside encrypted_sender_cert)
+message SenderCert {
+  string sender_id = 1;
+  bytes  sender_identity_pub = 2;        // 32B Ed25519
+  uint64 timestamp = 3;
+  bytes  signature = 4;                  // 64B (sender_id || sender_identity_pub || timestamp)
+}

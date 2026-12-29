@@ -1,0 +1,41 @@
+// modules/binu-nearby/android/build.gradle
+//
+// 주변 BINU 친구 찾기 — Find 화면이 열려 있는 동안 BLE 로 내 username 을 알리고(advertise)
+// 주변의 같은 신호를 듣는다(scan). Expo Module (autolinked via expo-module.config.json).
+// BLUETOOTH_ADVERTISE 권한은 이 라이브러리의 AndroidManifest 가 앱에 병합된다.
+
+apply plugin: 'com.android.library'
+apply plugin: 'kotlin-android'
+apply plugin: 'maven-publish'
+
+group = 'com.binu.nearby'
+version = '0.1.0'
+
+def expoModulesCorePlugin = new File(project(':expo-modules-core').projectDir.absolutePath, 'ExpoModulesCorePlugin.gradle')
+apply from: expoModulesCorePlugin
+applyKotlinExpoModulesCorePlugin()
+useCoreDependencies()
+useExpoPublishing()
+
+android {
+    namespace 'com.binu.nearby'
+    compileSdkVersion safeExtGet('compileSdkVersion', 35)
+
+    defaultConfig {
+        minSdkVersion safeExtGet('minSdkVersion', 24)
+        targetSdkVersion safeExtGet('targetSdkVersion', 35)
+    }
+
+    kotlinOptions {
+        jvmTarget = '17'
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    implementation project(':expo-modules-core')
+}

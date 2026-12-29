@@ -1,0 +1,12 @@
+{
+  "rules": "0.3.5",
+  "sources": {
+    "rules/rules.json": "28137ab95553cab0af0376eca443f144a1936231fa4e475c54f624fb8de4786e",
+    "rules/rules_test.json": "3beb71449ba637a3a0a080efef58ceb0533019f318d809cf335906f74d5b1660",
+    "label/prompt.py": "3495e7645fe90ce71de85062ad9de26c6b5db1bbafe204cd4b8ef00443b0715b",
+    "agent/state.py": "f91afd58dea6909e172458a527678ca4fcf0b584d62932f278c0ac603967f231",
+    "agent/session.py": "07df49dd6dcdeda74c4bf24eedece9d354acec91ad84ee619fc7bbebd5784bb4",
+    "agent/router.py": "9c7e766cf1e6b439c9b208a263446c5a688f0e949da9025a2c92493172187686",
+    "rules/engine.py": "d846db74022ad4a609de9ac35d987c81ce4d2a188bb2a22da4d7a420707eec03"
+  }
+}

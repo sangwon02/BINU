@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- masticon_to_vector.py 가 만든 파일 — 손으로 고치지 않는다. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="68dp"
+    android:height="72dp"
+    android:viewportWidth="68"
+    android:viewportHeight="72">
+    <path android:fillColor="@color/masticon_lime" android:pathData="M8,64h8v8h-8zM24,64h16v8h-16zM48,64h8v8h-8z" />
+</vector>

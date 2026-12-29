@@ -1,0 +1,8 @@
+{
+  "type": "system",
+  "ts": "2026-06-24T10:00:00+00:00",
+  "room": "r_1a2b3c4d",
+  "event": "joined",
+  "user": "bob",
+  "user_nickname": "Bob"
+}

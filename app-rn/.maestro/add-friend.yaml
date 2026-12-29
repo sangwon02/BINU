@@ -1,0 +1,51 @@
+# Core friends smoke: login -> Friends tab -> Add friend -> enter a username ->
+# confirm -> sent notice -> return to the Friends list.
+#
+# Phase-6 prerequisites: everything in login.yaml, PLUS ${FRIEND} must be a
+# registered user who is not already a friend. The bottom CTA (add-friend-submit)
+# only opens the confirm modal; the request is sent by add-friend-confirm-submit,
+# and the sent modal's Done (add-friend-done) pops back to Friends
+# (add-friend.tsx onDismiss -> router.back).
+# If running without that seed, replace the confirm/done steps with
+# `tapOn: { id: add-friend-confirm-cancel }` + `tapOn: { id: add-friend-close }`
+# to exercise the form + dismiss.
+appId: com.klstudio.binu
+env:
+  PHONE: '01000000001'
+  FRIEND: bob
+---
+- runFlow: login.yaml
+# Friends is the left tab in the pill bar (testID = tab-friends).
+- tapOn:
+    id: 'tab-friends'
+- assertVisible:
+    id: 'friends-add'
+- tapOn:
+    id: 'friends-add'
+# The add button opens the method sheet (Handle / QR) first on both platforms.
+- tapOn:
+    id: 'add-friend-menu-handle'
+- assertVisible:
+    id: 'add-friend-username'
+- tapOn:
+    id: 'add-friend-username'
+- inputText: '${FRIEND}'
+- hideKeyboard
+- tapOn:
+    id: 'add-friend-submit'
+# The CTA opens the confirm modal; nothing is sent yet.
+- assertVisible:
+    id: 'add-friend-confirm'
+- tapOn:
+    id: 'add-friend-confirm-submit'
+- extendedWaitUntil:
+    visible:
+      id: 'add-friend-done'
+    timeout: 10000
+- tapOn:
+    id: 'add-friend-done'
+# Done pops back to the Friends list.
+- extendedWaitUntil:
+    visible:
+      id: 'friends-add'
+    timeout: 10000

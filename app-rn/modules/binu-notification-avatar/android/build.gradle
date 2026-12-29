@@ -1,0 +1,41 @@
+// modules/binu-notification-avatar/android/build.gradle
+//
+// 앱이 띄운 채팅 알림에 보낸 사람 프사를 큰 아이콘으로 붙인다 (2026-11-09).
+// expo-notifications 의 로컬 알림에는 이미지 · 큰 아이콘 필드가 없어서, 올라간 알림을 같은
+// tag · id 로 한 번 더 올리며 큰 아이콘만 바꾼다. Expo Module (autolinked via expo-module.config.json).
+
+apply plugin: 'com.android.library'
+apply plugin: 'kotlin-android'
+apply plugin: 'maven-publish'
+
+group = 'com.binu.notificationavatar'
+version = '0.1.0'
+
+def expoModulesCorePlugin = new File(project(':expo-modules-core').projectDir.absolutePath, 'ExpoModulesCorePlugin.gradle')
+apply from: expoModulesCorePlugin
+applyKotlinExpoModulesCorePlugin()
+useCoreDependencies()
+useExpoPublishing()
+
+android {
+    namespace 'com.binu.notificationavatar'
+    compileSdkVersion safeExtGet('compileSdkVersion', 35)
+
+    defaultConfig {
+        minSdkVersion safeExtGet('minSdkVersion', 24)
+        targetSdkVersion safeExtGet('targetSdkVersion', 35)
+    }
+
+    kotlinOptions {
+        jvmTarget = '17'
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    implementation project(':expo-modules-core')
+}

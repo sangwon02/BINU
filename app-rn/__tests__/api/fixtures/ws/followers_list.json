@@ -1,0 +1,5 @@
+{
+  "type": "followers_list",
+  "ts": "2026-06-24T10:00:00+00:00",
+  "followers": [{ "username": "dave", "nickname": "Dave" }]
+}

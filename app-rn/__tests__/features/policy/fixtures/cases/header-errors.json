@@ -1,0 +1,1 @@
+{"file": "header-errors.md", "meta": {"이름": "가나다라마바사아자차카타파하가나다라마바사아자차카타파하가나", "직군": "기타", "버전": 2}, "cards": [{"id": "my-01", "title": "정상 카드", "rule": "보내지 않는다", "violate": ["이런 말"], "allow": [], "line": 13}], "items": [], "skipped": [], "errors": []}

@@ -1,0 +1,13 @@
+{
+  "type": "online_friends",
+  "ts": "2026-06-24T10:00:00+00:00",
+  "users": [
+    {
+      "id": "bob",
+      "username": "bob",
+      "name": "Bob",
+      "nickname": "Bob",
+      "connections": 2
+    }
+  ]
+}

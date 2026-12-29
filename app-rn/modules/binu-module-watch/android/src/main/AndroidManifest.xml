@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_CONNECTED_DEVICE" />
+    <application>
+        <!-- 최근 목록에서 앱을 밀어 없애면 JS 도 끝나므로 알림만 남지 않게 같이 끝낸다. -->
+        <service
+            android:name="com.binu.modulewatch.ModuleWatchService"
+            android:exported="false"
+            android:foregroundServiceType="connectedDevice"
+            android:stopWithTask="true" />
+    </application>
+</manifest>

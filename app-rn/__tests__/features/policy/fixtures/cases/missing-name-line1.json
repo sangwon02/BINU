@@ -1,0 +1,1 @@
+{"file": "missing-name-line1.md", "meta": {"이름": "missing-name-line1", "직군": "회사원", "버전": 1}, "cards": [{"id": "my-01", "title": "카드", "rule": "하지 않는다", "violate": ["예문"], "allow": [], "line": 4}], "items": [], "skipped": [], "errors": []}

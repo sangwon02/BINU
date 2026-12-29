@@ -1,0 +1,9 @@
+{
+  "platforms": ["ios", "android"],
+  "ios": {
+    "modules": ["BinuTranslateModule"]
+  },
+  "android": {
+    "modules": ["com.binu.translate.BinuTranslateModule"]
+  }
+}

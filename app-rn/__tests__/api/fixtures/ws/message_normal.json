@@ -1,0 +1,11 @@
+{
+  "type": "message",
+  "ts": "2026-06-24T10:00:00+00:00",
+  "room": "r_1a2b3c4d",
+  "room_id": "r_1a2b3c4d",
+  "conversation_id": "r_1a2b3c4d",
+  "message_id": 42,
+  "from": "alice",
+  "from_nickname": "Alice",
+  "text": "hello world"
+}

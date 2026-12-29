@@ -1,0 +1,9 @@
+{"anyOf": [
+  {"type": "object", "additionalProperties": false, "required": ["i", "r"],
+   "properties": {"i": {"type": "integer", "enum": [0]}, "r": {"type": "string", "enum": ["policy_ok"]}}},
+  {"type": "object", "additionalProperties": false, "required": ["i", "t"],
+   "properties": {"i": {"type": "integer", "enum": [1]},
+                  "t": {"type": "array", "minItems": 1, "maxItems": 1, "items":
+                        {"type": "object", "additionalProperties": false, "required": ["n", "c"],
+                         "properties": {"n": {"type": "string", "enum": ["pol"]}, "c": {"type": "integer", "enum": [1, 2, 3]}}}}}}
+]}

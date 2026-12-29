@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  디버그 빌드에만 병합된다 — 릴리스 APK 에는 이 receiver 가 없다.
+  에뮬레이터 · QA 에서 adb 로 장면을 바로 만들어 보기 위한 것 (README "디버그로 장면 보기").
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application>
+        <receiver
+            android:name="com.binu.widget.DebugWidgetReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="com.binu.widget.debug.LETTER" />
+                <action android:name="com.binu.widget.debug.STATE" />
+                <action android:name="com.binu.widget.debug.REFRESH" />
+                <action android:name="com.binu.widget.debug.EVENT" />
+            </intent-filter>
+        </receiver>
+    </application>
+</manifest>

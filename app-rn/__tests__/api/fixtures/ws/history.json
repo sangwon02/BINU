@@ -1,0 +1,27 @@
+{
+  "type": "history",
+  "room": "r_1a2b3c4d",
+  "items": [
+    {
+      "id": 41,
+      "ts": "2026-06-24T09:59:00+00:00",
+      "kind": "msg",
+      "message_kind": null,
+      "room": "r_1a2b3c4d",
+      "from": "bob",
+      "from_nickname": "Bob",
+      "text": "hi"
+    },
+    {
+      "id": 42,
+      "ts": "2026-06-24T10:00:00+00:00",
+      "kind": "dm",
+      "message_kind": null,
+      "room": "r_1a2b3c4d",
+      "from": "alice",
+      "from_nickname": "Alice",
+      "text": "direct hello",
+      "to": "bob"
+    }
+  ]
+}

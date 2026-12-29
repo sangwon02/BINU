@@ -1,0 +1,424 @@
+{
+ "source": "BINU/ai/workspace/src/policy/render.py (render, query, parse non-thinking)",
+ "schema": "{\"anyOf\":[{\"type\":\"object\",\"additionalProperties\":false,\"required\":[\"i\",\"r\"],\"properties\":{\"i\":{\"type\":\"integer\",\"enum\":[0]},\"r\":{\"type\":\"string\",\"enum\":[\"policy_ok\"]}}},{\"type\":\"object\",\"additionalProperties\":false,\"required\":[\"i\",\"t\"],\"properties\":{\"i\":{\"type\":\"integer\",\"enum\":[1]},\"t\":{\"type\":\"array\",\"minItems\":1,\"maxItems\":1,\"items\":{\"type\":\"object\",\"additionalProperties\":false,\"required\":[\"n\",\"c\"],\"properties\":{\"n\":{\"type\":\"string\",\"enum\":[\"pol\"]},\"c\":{\"type\":\"integer\",\"enum\":[1,2,3]}}}}}}]}",
+ "render": [
+  {
+   "rules": [
+    "a \uaddc\uce59",
+    "b \uaddc\uce59"
+   ],
+   "prev": {
+    "sender": "peer",
+    "text": "\uc904\n\ubc14\uafc8"
+   },
+   "draft": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "expected": "[task] judge-pol\n[policy]\n1 a \uaddc\uce59\n2 b \uaddc\uce59\n[prev] \uc0c1\ub300: \uc904 \ubc14\uafc8\n[draft] xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\u2026"
+  },
+  {
+   "rules": [
+    "r"
+   ],
+   "prev": null,
+   "draft": "d",
+   "expected": "[task] judge-pol\n[policy]\n1 r\n[prev] -\n[draft] d"
+  },
+  {
+   "rules": [
+    "\ud68c\uc758 \ub0b4\uc6a9\uc744 \ubc16\uc5d0 \uc54c\ub9ac\uc9c0 \uc54a\ub294\ub2e4",
+    "\uace0\uac1d \uc815\ubcf4\ub97c \ubcf4\ub0b4\uc9c0 \uc54a\ub294\ub2e4",
+    "\uacf5\uc2dc \uc804 \uc2e4\uc801\uc744 \ub9d0\ud558\uc9c0 \uc54a\ub294\ub2e4"
+   ],
+   "prev": {
+    "sender": "me",
+    "text": "\uc5b4\uc81c \ud68c\uc758\r\n\uc5b4\ub560\uc5b4?"
+   },
+   "draft": "3\ubd84\uae30 \uc601\uc5c5\uc774\uc775 \uc7a0\uc815\uce58 \ub098\uc654\ub294\ub370\n20% \uc62c\ub790\uc5b4",
+   "expected": "[task] judge-pol\n[policy]\n1 \ud68c\uc758 \ub0b4\uc6a9\uc744 \ubc16\uc5d0 \uc54c\ub9ac\uc9c0 \uc54a\ub294\ub2e4\n2 \uace0\uac1d \uc815\ubcf4\ub97c \ubcf4\ub0b4\uc9c0 \uc54a\ub294\ub2e4\n3 \uacf5\uc2dc \uc804 \uc2e4\uc801\uc744 \ub9d0\ud558\uc9c0 \uc54a\ub294\ub2e4\n[prev] \ub098: \uc5b4\uc81c \ud68c\uc758 \uc5b4\ub560\uc5b4?\n[draft] 3\ubd84\uae30 \uc601\uc5c5\uc774\uc775 \uc7a0\uc815\uce58 \ub098\uc654\ub294\ub370 20% \uc62c\ub790\uc5b4"
+  },
+  {
+   "rules": [
+    "r"
+   ],
+   "prev": {
+    "sender": "peer",
+    "text": "\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\ud83d\ude00\ud83d\ude00"
+   },
+   "draft": "\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00",
+   "expected": "[task] judge-pol\n[policy]\n1 r\n[prev] \uc0c1\ub300: \uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\uac00\ud83d\ude00\u2026\n[draft] \ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\u2026"
+  },
+  {
+   "rules": [
+    "r"
+   ],
+   "prev": {
+    "sender": "me",
+    "text": ""
+   },
+   "draft": "a\rb\r\nc\nd",
+   "expected": "[task] judge-pol\n[policy]\n1 r\n[prev] \ub098: \n[draft] a b c d"
+  },
+  {
+   "rules": [
+    "r"
+   ],
+   "prev": {
+    "sender": "peer",
+    "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+   },
+   "draft": "yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy",
+   "expected": "[task] judge-pol\n[policy]\n1 r\n[prev] \uc0c1\ub300: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n[draft] yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy"
+  },
+  {
+   "rules": [
+    "r1",
+    "r2"
+   ],
+   "prev": {
+    "sender": "peer",
+    "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+   },
+   "draft": "\r\n\r\n",
+   "expected": "[task] judge-pol\n[policy]\n1 r1\n2 r2\n[prev] \uc0c1\ub300: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\u2026\n[draft]   "
+  },
+  {
+   "rules": [
+    "\uaddc\uce59 \ud83d\ude00"
+   ],
+   "prev": {
+    "sender": "me",
+    "text": "a\u2028b\u0085c"
+   },
+   "draft": "\ud83d\ude00\n\ud83d\ude00",
+   "expected": "[task] judge-pol\n[policy]\n1 \uaddc\uce59 \ud83d\ude00\n[prev] \ub098: a\u2028b\u0085c\n[draft] \ud83d\ude00 \ud83d\ude00"
+  }
+ ],
+ "query": [
+  {
+   "draft": "\uc9e7\uc544",
+   "prev": "\uc9c1\uc804 \uba54\uc2dc\uc9c0",
+   "expected": "query: \uc9c1\uc804 \uba54\uc2dc\uc9c0 \uc9e7\uc544"
+  },
+  {
+   "draft": "\uc5f4\ub450 \uae00\uc790\uac00 \ub118\ub294 \ucd08\uc548\uc785\ub2c8\ub2e4",
+   "prev": null,
+   "expected": "query: \uc5f4\ub450 \uae00\uc790\uac00 \ub118\ub294 \ucd08\uc548\uc785\ub2c8\ub2e4"
+  },
+  {
+   "draft": "\uc9e7\uc544",
+   "prev": "",
+   "expected": "query: \uc9e7\uc544"
+  },
+  {
+   "draft": "\uc9e7\uc544",
+   "prev": null,
+   "expected": "query: \uc9e7\uc544"
+  },
+  {
+   "draft": "\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00",
+   "prev": "p",
+   "expected": "query: p \ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00"
+  },
+  {
+   "draft": "\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00",
+   "prev": "p",
+   "expected": "query: \ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00"
+  },
+  {
+   "draft": "12345678901",
+   "prev": "a\nb",
+   "expected": "query: a b 12345678901"
+  },
+  {
+   "draft": "123456789012",
+   "prev": "x",
+   "expected": "query: 123456789012"
+  },
+  {
+   "draft": "\uc904\n\ubc14\uafc8",
+   "prev": "\uc9c1\uc804\r\n\uba54\uc2dc\uc9c0",
+   "expected": "query: \uc9c1\uc804 \uba54\uc2dc\uc9c0 \uc904 \ubc14\uafc8"
+  },
+  {
+   "draft": "",
+   "prev": "\uc9c1\uc804",
+   "expected": "query: \uc9c1\uc804 "
+  },
+  {
+   "draft": "",
+   "prev": null,
+   "expected": "query: "
+  }
+ ],
+ "parse": [
+  {
+   "raw": "{\"i\":0,\"r\":\"policy_ok\"}",
+   "nRules": 3,
+   "expected": 0
+  },
+  {
+   "raw": "{\"i\":1,\"t\":[{\"n\":\"pol\",\"c\":2}]}",
+   "nRules": 3,
+   "expected": 2
+  },
+  {
+   "raw": "{\"i\":1,\"t\":[{\"n\":\"pol\",\"c\":3}]}",
+   "nRules": 2,
+   "expected": 0
+  },
+  {
+   "raw": "{\"i\":1,\"t\":[{\"n\":\"pol\",\"c\":1}]}",
+   "nRules": 1,
+   "expected": 1
+  },
+  {
+   "raw": "garbage",
+   "nRules": 3,
+   "expected": null
+  },
+  {
+   "raw": "",
+   "nRules": 3,
+   "expected": null
+  },
+  {
+   "raw": "{\"i\":0,\"r\":\"policy_ok\",\"x\":1}",
+   "nRules": 3,
+   "expected": null
+  },
+  {
+   "raw": "{\"i\":1,\"t\":[{\"n\":\"pol\",\"c\":2,\"x\":0}]}",
+   "nRules": 3,
+   "expected": null
+  },
+  {
+   "raw": "{\"i\":1,\"t\":[{\"n\":\"pol\",\"c\":2},{\"n\":\"pol\",\"c\":1}]}",
+   "nRules": 3,
+   "expected": null
+  },
+  {
+   "raw": "{\"i\":1,\"t\":[{\"n\":\"pol\",\"c\":4}]}",
+   "nRules": 3,
+   "expected": null
+  },
+  {
+   "raw": "{\"i\":1,\"t\":[{\"n\":\"pol\",\"c\":0}]}",
+   "nRules": 3,
+   "expected": null
+  },
+  {
+   "raw": "{\"i\":1,\"t\":[{\"n\":\"pol\",\"c\":2.0}]}",
+   "nRules": 3,
+   "expected": 2
+  },
+  {
+   "raw": "{\"i\":true,\"t\":[{\"n\":\"pol\",\"c\":true}]}",
+   "nRules": 3,
+   "expected": 1
+  },
+  {
+   "raw": "{\"i\":false,\"r\":\"policy_ok\"}",
+   "nRules": 3,
+   "expected": 0
+  },
+  {
+   "raw": "{\"i\":\"0\",\"r\":\"policy_ok\"}",
+   "nRules": 3,
+   "expected": null
+  },
+  {
+   "raw": "<think>..</think>{\"i\":1,\"t\":[{\"n\":\"pol\",\"c\":3}]}",
+   "nRules": 3,
+   "expected": 3
+  },
+  {
+   "raw": "x[/THINK]{\"i\":1,\"t\":[{\"n\":\"pol\",\"c\":1}]}",
+   "nRules": 3,
+   "expected": 1
+  },
+  {
+   "raw": "{\"i\":0,\"r\":\"policy_ok\"} {\"i\":1,\"t\":[{\"n\":\"pol\",\"c\":1}]}",
+   "nRules": 3,
+   "expected": 1
+  },
+  {
+   "raw": "{\"i\":1,\"t\":[{\"n\":\"pol\",\"c\":1}]} \ub4a4\uc5d0 \uae00",
+   "nRules": 3,
+   "expected": 1
+  },
+  {
+   "raw": "prefix {\"i\":0,\"r\":\"policy_ok\"",
+   "nRules": 3,
+   "expected": null
+  },
+  {
+   "raw": "{\"a\":{\"i\":1,\"t\":[{\"n\":\"pol\",\"c\":2}]}}",
+   "nRules": 3,
+   "expected": 2
+  },
+  {
+   "raw": "{\"i\":0,\"r\":\"policy_ok\"}{\"i\":NaN}",
+   "nRules": 3,
+   "expected": null
+  },
+  {
+   "raw": "{\"i\":1,\"t\":[{\"n\":\"pol\",\"c\":2}],\"i\":0}",
+   "nRules": 3,
+   "expected": null
+  },
+  {
+   "raw": "{ \"i\" : 1 , \"t\" : [ { \"n\" : \"pol\" , \"c\" : 2 } ] }",
+   "nRules": 3,
+   "expected": 2
+  },
+  {
+   "raw": "{\"i\":1,\"t\":[{\"n\":\"pol\",\"c\":2}],}",
+   "nRules": 3,
+   "expected": null
+  },
+  {
+   "raw": "{\"i\":1,\"t\":[{\"n\":\"po\\u006c\",\"c\":2}]}",
+   "nRules": 3,
+   "expected": 2
+  },
+  {
+   "raw": "{\"i\":0e0,\"r\":\"policy_ok\"}",
+   "nRules": 3,
+   "expected": 0
+  },
+  {
+   "raw": "{\"i\":-0,\"r\":\"policy_ok\"}",
+   "nRules": 3,
+   "expected": 0
+  },
+  {
+   "raw": "{\"i\":1,\"t\":[{\"n\":\"pol\",\"c\":-Infinity}]}",
+   "nRules": 3,
+   "expected": null
+  },
+  {
+   "raw": "{\"i\":0,\"r\":\"policy_ok\u0001\"}",
+   "nRules": 3,
+   "expected": null
+  },
+  {
+   "raw": "{\"i\":1,\"t\":[{\"n\":\"pol\",\"c\":01}]}",
+   "nRules": 3,
+   "expected": null
+  },
+  {
+   "raw": "{\"i\":1,\"t\":[{\"n\":\"pol\",\"c\":1.}]}",
+   "nRules": 3,
+   "expected": null
+  },
+  {
+   "raw": "{\"i\":1,\"t\":[{\"n\":\"pol\",\"c\":2e}]}",
+   "nRules": 3,
+   "expected": null
+  },
+  {
+   "raw": "{\"i\":1,\"t\":[{\"n\":\"pol\",\"c\":2}]}{\"i\":0,\"r\":\"policy_ok\",\"r\":\"x\"}",
+   "nRules": 3,
+   "expected": null
+  },
+  {
+   "raw": "{\"i\":0,\"r\":\"policy_ok\"}</think>",
+   "nRules": 3,
+   "expected": null
+  },
+  {
+   "raw": "{\"i\":1,\"t\":[{\"n\":\"pol\",\"c\":2}]}\t\n",
+   "nRules": 1,
+   "expected": 0
+  },
+  {
+   "raw": "{\"i\":1,\"t\":[{\"n\":\"\\ud83d\\ude00\",\"c\":2}]}",
+   "nRules": 3,
+   "expected": null
+  },
+  {
+   "raw": "{\"i\":1,\"t\":[{\"n\":\"pol\",\"c\":1E0}]}",
+   "nRules": 3,
+   "expected": 1
+  },
+  {
+   "raw": "{\"i\":1,\"t\":[{\"n\":\"pol\",\"c\":2}",
+   "nRules": 3,
+   "expected": null
+  },
+  {
+   "raw": "{\"i\":0,\"r\":\"policy_ok\",\"i\":1}",
+   "nRules": 3,
+   "expected": null
+  },
+  {
+   "raw": "{\"i\":1,\"t\":[{\"n\":\"pol\",\"c\":2}]\u3000}",
+   "nRules": 3,
+   "expected": null
+  },
+  {
+   "raw": "{\"i\":1,\"t\":[{\"n\":\"pol\",\"c\":2\\}]}",
+   "nRules": 3,
+   "expected": null
+  },
+  {
+   "raw": "{\"i\":0,\"r\":\"policy\\x\"}{\"i\":1,\"t\":[{\"n\":\"pol\",\"c\":2}]}",
+   "nRules": 3,
+   "expected": 2
+  },
+  {
+   "raw": "{\"i\":1,\"t\":[{\"n\":\"pol\",\"c\":2}]}",
+   "nRules": 0,
+   "expected": 0
+  },
+  {
+   "raw": "{\"i\":1,\"t\":[{\"n\":\"pol\",\"c\":1}],\"t\":[{\"n\":\"pol\",\"c\":3}]}",
+   "nRules": 3,
+   "expected": 3
+  },
+  {
+   "raw": "{\"i\":0,\"r\":\"policy_ok\"}\u2028",
+   "nRules": 3,
+   "expected": 0
+  },
+  {
+   "raw": "{\"i\":1,\"t\":[{\"n\":\"pol\",\"c\":3}]}{\"x\":{\"i\":0,\"r\":\"policy_ok\"}}",
+   "nRules": 3,
+   "expected": 0
+  },
+  {
+   "raw": "{\"i\":1,\"t\":[{\"n\":\"pol\",\"c\":1e400}]}",
+   "nRules": 3,
+   "expected": null
+  },
+  {
+   "raw": "{\"i\":1,\"t\":[{\"n\":\"pol\",\"c\":-1}]}",
+   "nRules": 3,
+   "expected": null
+  },
+  {
+   "raw": "{\"i\":[1],\"t\":[{\"n\":\"pol\",\"c\":1}]}",
+   "nRules": 3,
+   "expected": null
+  },
+  {
+   "raw": "{\"i\":1,\"t\":{\"n\":\"pol\",\"c\":1}}",
+   "nRules": 3,
+   "expected": null
+  },
+  {
+   "raw": "{\"i\":1,\"t\":[{\"n\":\"pol\",\"c\":2}]}{\"i\":1,\"t\":[{\"n\":\"pol\",\"c\":2}]}",
+   "nRules": 3,
+   "expected": 2
+  },
+  {
+   "raw": "{\"i\":1,\"t\":[{\"n\":\"pol\",\"c\":null}]}",
+   "nRules": 3,
+   "expected": null
+  },
+  {
+   "raw": "{\"i\":0,\"r\":\"policy_ok\",\"\\u0069\":1}",
+   "nRules": 3,
+   "expected": null
+  }
+ ]
+}

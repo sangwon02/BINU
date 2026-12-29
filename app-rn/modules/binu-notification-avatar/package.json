@@ -1,0 +1,12 @@
+{
+  "name": "binu-notification-avatar",
+  "version": "0.1.0",
+  "description": "BINU · 앱이 띄운 안드로이드 채팅 알림에 보낸 사람 프사(큰 아이콘)를 붙인다",
+  "main": "index.ts",
+  "private": true,
+  "peerDependencies": {
+    "expo": "*",
+    "expo-modules-core": "*",
+    "react-native": "*"
+  }
+}

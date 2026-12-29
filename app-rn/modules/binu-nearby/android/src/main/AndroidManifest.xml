@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!--
+      주변 친구 찾기가 내 신호를 알린다(Android 12+). 스캔 · 연결 권한은 react-native-ble-plx
+      플러그인이 이미 넣는다(neverForLocation). 12 미만은 BLUETOOTH(_ADMIN) 로 알린다.
+    -->
+    <uses-permission android:name="android.permission.BLUETOOTH_ADVERTISE" />
+    <uses-permission android:name="android.permission.BLUETOOTH" android:maxSdkVersion="30" />
+    <uses-permission android:name="android.permission.BLUETOOTH_ADMIN" android:maxSdkVersion="30" />
+</manifest>

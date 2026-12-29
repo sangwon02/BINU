@@ -1,0 +1,56 @@
+# Learn more https://docs.github.com/en/get-started/getting-started-with-git/ignoring-files
+
+# dependencies
+node_modules/
+# also ignore a *symlink* named node_modules — the dir-only rule above (trailing
+# slash) does not match a symlink, so worktree node_modules symlinks could slip in.
+node_modules
+
+# Expo
+.expo/
+dist/
+web-build/
+expo-env.d.ts
+
+# Native
+.kotlin/
+*.orig.*
+*.jks
+*.p8
+*.p12
+*.key
+*.mobileprovision
+
+# Metro
+.metro-health-check*
+
+# debug
+npm-debug.*
+yarn-debug.*
+yarn-error.*
+
+# macOS
+.DS_Store
+*.pem
+
+# local env files
+.env*.local
+.env.production
+
+# Firebase config (contains the project's client API key — pull it from the
+# Firebase console per machine, never commit).
+google-services.json
+GoogleService-Info.plist
+
+# typescript
+*.tsbuildinfo
+
+example
+
+# generated native folders
+/ios
+/android
+
+# 로컬 네이티브 모듈 gradle 산출물. 경로가 깊어 git add 시 "Filename too long" 도 유발.
+modules/*/android/build/
+modules/*/android/.cxx/

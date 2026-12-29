@@ -1,0 +1,42 @@
+// modules/binu-share-intake/android/build.gradle
+//
+// 사진 앱의 공유로 받은 사진을 앱 안 저장소에 묶음으로 넣는다.
+// Expo Module (autolinked via expo-module.config.json). `ShareIntakeCapture` 는 앱의 MainActivity 가
+// 직접 부른다(plugins/withAndroidShareIntake.js) — 자동 링크된 모듈은 앱에서 바로 보인다.
+
+apply plugin: 'com.android.library'
+apply plugin: 'kotlin-android'
+apply plugin: 'maven-publish'
+
+group = 'com.binu.shareintake'
+version = '0.1.0'
+
+def expoModulesCorePlugin = new File(project(':expo-modules-core').projectDir.absolutePath, 'ExpoModulesCorePlugin.gradle')
+apply from: expoModulesCorePlugin
+applyKotlinExpoModulesCorePlugin()
+useCoreDependencies()
+useExpoPublishing()
+
+android {
+    namespace 'com.binu.shareintake'
+    compileSdkVersion safeExtGet('compileSdkVersion', 35)
+
+    defaultConfig {
+        // safeExtGet 은 앱의 minSdk(24)를 따른다. HEIC 는 ImageDecoder(API 28+)로만 푼다.
+        minSdkVersion safeExtGet('minSdkVersion', 26)
+        targetSdkVersion safeExtGet('targetSdkVersion', 35)
+    }
+
+    kotlinOptions {
+        jvmTarget = '17'
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    implementation project(':expo-modules-core')
+}
