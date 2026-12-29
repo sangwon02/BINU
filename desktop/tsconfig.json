@@ -1,0 +1,42 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "jsx": "react-jsx",
+    "strict": true,
+    "noEmit": true,
+    "skipLibCheck": true,
+    "lib": [
+      "ES2024",
+      "DOM",
+      "DOM.Iterable"
+    ],
+    "types": [
+      "node",
+      "electron-vite/node"
+    ],
+    "paths": {
+      "@/features/i18n/language-store": [
+        "./src/stubs/language.ts"
+      ],
+      "@/*": [
+        "../app-rn/src/*"
+      ],
+      "react-native": [
+        "./src/stubs/react-native.ts"
+      ],
+      "react-native-quick-crypto": [
+        "./src/stubs/no-native-crypto.ts"
+      ],
+      "react-native-quick-crypto/*": [
+        "./src/stubs/no-native-crypto.ts"
+      ]
+    }
+  },
+  "include": [
+    "src",
+    "scripts",
+    "electron.vite.config.ts"
+  ]
+}

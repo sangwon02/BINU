@@ -1,0 +1,90 @@
+{
+  "name": "binu-desktop",
+  "private": true,
+  "version": "0.3.0",
+  "description": "BINU 데스크톱 — 휴대폰과 연결해 쓰는 PC 앱",
+  "scripts": {
+    "dev": "node scripts/run.mjs electron-vite dev",
+    "build": "electron-vite build",
+    "app": "node scripts/run.mjs electron .",
+    "typecheck": "tsc --noEmit -p .",
+    "smoke": "tsx scripts/fake-devices.ts",
+    "engine-smoke": "tsx scripts/engine-smoke.ts",
+    "translate-smoke": "tsx scripts/translate-smoke.ts",
+    "dist:mac": "npm run build && electron-builder --mac",
+    "dist:win": "npm run build && electron-builder --win"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.6",
+    "@types/qrcode": "^1.5.6",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.0",
+    "electron": "^45.4.1",
+    "electron-builder": "^26.18.0",
+    "electron-vite": "^6.0.0",
+    "tsx": "4.19.2",
+    "typescript": "~6.0.3",
+    "vite": "^8.3.8"
+  },
+  "dependencies": {
+    "qrcode": "^1.5.4",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "main": "out/main/index.js",
+  "build": {
+    "appId": "com.klstudio.binu.pc",
+    "productName": "BINU",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "out/**",
+      "vendor/bergamot/LICENSE",
+      "vendor/bergamot/README.md",
+      "package.json"
+    ],
+    "mac": {
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "universal"
+          ]
+        }
+      ],
+      "category": "public.app-category.social-networking",
+      "icon": "../app-rn/assets/images/icon.png",
+      "identity": "-",
+      "hardenedRuntime": false,
+      "extendInfo": {
+        "NSBluetoothAlwaysUsageDescription": "휴대폰 앱이 꺼져 있을 때 내 BINU 모듈이 붙어 있는지 확인해요."
+      }
+    },
+    "dmg": {
+      "title": "BINU",
+      "artifactName": "BINU-mac.dmg"
+    },
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "../app-rn/assets/images/icon.png",
+      "extraResources": [
+        {
+          "from": "../app-rn/assets/images/icon.png",
+          "to": "tray-icon.png"
+        }
+      ]
+    },
+    "nsis": {
+      "artifactName": "BINU-windows.exe"
+    }
+  }
+}

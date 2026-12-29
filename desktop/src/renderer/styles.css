@@ -1,0 +1,1913 @@
+/* 휴대폰 앱과 같은 느낌 — 색은 app-rn theme/design-system.ts(dsColor), 글꼴은 앱이 쓰는 파일을 그대로 쓴다. */
+@font-face {
+  font-family: 'Pretendard';
+  font-weight: 400;
+  src: url('../../../app-rn/assets/fonts/pretendard_regular.otf');
+}
+@font-face {
+  font-family: 'Pretendard';
+  font-weight: 500;
+  src: url('../../../app-rn/assets/fonts/pretendard_medium.otf');
+}
+@font-face {
+  font-family: 'Pretendard';
+  font-weight: 600;
+  src: url('../../../app-rn/assets/fonts/pretendard_semibold.otf');
+}
+@font-face {
+  font-family: 'Pretendard';
+  font-weight: 700;
+  src: url('../../../app-rn/assets/fonts/pretendard_bold.otf');
+}
+/* 로고(BINU) 전용 — 한글 글자가 없어 다른 곳에는 쓰지 않는다. */
+@font-face {
+  font-family: 'Michroma';
+  src: url('../../../app-rn/assets/fonts/Michroma-Regular.ttf');
+}
+
+:root {
+  --bg: #030303; /* n800 */
+  --surface: #232321; /* n700 */
+  --line: #333736; /* n600 */
+  --n500: #414143;
+  --title: #ffffff; /* n0 */
+  --text: #f2f2f2; /* n100 */
+  --secondary: #c5c6cb; /* n300 */
+  --muted: #787878; /* n400 */
+  --lime: #d8f859; /* primary p300 */
+  --on-lime: #030303;
+  --danger: #f05b62;
+  color-scheme: dark; /* 스크롤바 */
+  font-family:
+    Pretendard,
+    -apple-system,
+    'Apple SD Gothic Neo',
+    'Malgun Gothic',
+    sans-serif;
+  color: var(--text);
+  background: var(--bg);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+}
+
+button {
+  font: inherit;
+  color: var(--text);
+  background: var(--surface);
+  border: 0;
+  border-radius: 4px;
+  padding: 10px 16px;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+button.primary {
+  background: var(--lime);
+  color: var(--on-lime);
+  font-weight: 700;
+}
+
+button.ghost {
+  background: transparent;
+  color: var(--muted);
+}
+
+input,
+textarea {
+  font: inherit;
+  color: var(--text);
+  background: var(--surface);
+  border: 0;
+  border-radius: 4px;
+  padding: 12px 16px;
+  outline: none;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--muted);
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.small {
+  font-size: 12px;
+}
+
+.pad {
+  padding: 12px 20px;
+}
+
+.wordmark {
+  font-family: 'Michroma', sans-serif;
+  color: var(--lime);
+  font-size: 26px;
+  letter-spacing: 1px;
+}
+
+/* ── 아바타 (휴대폰 PixelAvatar 기본 모양) ── */
+.avatar {
+  position: relative;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--surface);
+  color: var(--n500);
+}
+
+.avatar-badge {
+  position: absolute;
+  top: -3px;
+  right: -3px;
+  width: 14px;
+  height: 14px;
+  border: 3px solid var(--bg);
+  border-radius: 4px;
+  background: var(--muted);
+}
+
+.avatar-badge.on {
+  background: var(--lime);
+}
+
+.avatar-space {
+  flex: none;
+  width: 36px;
+}
+
+/* ── 연결 ── */
+/* 휴대폰 첫 화면과 같은 구성 — 검정 바탕의 로고 + 라임 패널 */
+.pairing {
+  height: 100vh;
+  display: flex;
+}
+
+.hero {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 48px 56px;
+  overflow: hidden;
+}
+
+.hero-mark {
+  position: absolute;
+  right: -60px;
+  bottom: -40px;
+  width: 420px;
+  height: auto;
+  color: var(--surface);
+}
+
+.brand {
+  position: relative;
+  margin: 0;
+  font-size: 64px;
+  font-weight: 400;
+  letter-spacing: 2px;
+}
+
+.pair-panel {
+  width: 440px;
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 40px 36px;
+  background: var(--lime);
+  color: var(--on-lime);
+  text-align: center;
+}
+
+.pair-title {
+  margin: 0 0 6px;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.pair-lead {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.5;
+  white-space: pre-line;
+}
+
+.pair-sub {
+  margin: 0;
+  font-size: 13px;
+  opacity: 0.6;
+}
+
+.pair-notice {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.qr {
+  width: 260px;
+  height: 260px;
+  background: #fff;
+  border-radius: 8px;
+}
+
+.row {
+  display: flex;
+  gap: 8px;
+}
+
+/* 라임 패널 위의 버튼 — 휴대폰 첫 화면의 검정 버튼 */
+button.dark {
+  background: var(--bg);
+  color: var(--title);
+  font-weight: 700;
+  padding: 12px 22px;
+}
+
+/* ── 본 화면 ── */
+.main {
+  height: 100vh;
+  display: flex;
+}
+
+.side {
+  position: relative;
+  width: 340px;
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  border-right: 0.5px solid var(--n500);
+  background: var(--bg);
+}
+
+/* 휴대폰 탭 화면 머리줄 — 왼쪽 로고, 오른쪽 아이콘 */
+.side-head {
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding: 20px 12px 10px 20px;
+}
+
+.icon-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  background: transparent;
+  color: var(--text);
+}
+
+.icon-btn:hover,
+.icon-btn[aria-expanded='true'] {
+  background: var(--surface);
+}
+
+.menu {
+  position: absolute;
+  top: 62px;
+  right: 12px;
+  z-index: 2;
+  padding: 6px;
+  border-radius: 6px;
+  background: var(--surface);
+  box-shadow: 0 8px 24px rgb(0 0 0 / 60%);
+}
+
+.menu button {
+  display: block;
+  width: 100%;
+  background: transparent;
+  color: var(--title);
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  text-align: left;
+}
+
+.menu button.danger {
+  color: var(--danger);
+}
+
+.menu button:hover {
+  background: var(--line);
+}
+
+/* 휴대폰 아래 탭(pill-tab-bar)과 같은 모양 — 목록 위에 떠 있는 알약 */
+.tabbar {
+  position: absolute;
+  left: 50%;
+  bottom: 16px;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  border-radius: 6px;
+  background: var(--surface);
+  box-shadow: 0 6px 20px rgb(0 0 0 / 55%);
+}
+
+.tab {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: transparent;
+  color: var(--text);
+  font-size: 17px;
+  font-weight: 500;
+  white-space: nowrap;
+  padding: 12px 24px;
+  border-radius: 6px;
+}
+
+.tab + .tab {
+  position: relative;
+}
+
+.tab + .tab::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: calc(50% - 12px);
+  width: 1px;
+  height: 24px;
+  background: var(--n500);
+}
+
+.tab.on {
+  color: var(--lime);
+}
+
+.tab .badge {
+  border-radius: 1px;
+}
+
+/* 검색 칸 — 휴대폰 검색 줄과 같은 알약 */
+.find-field {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 12px;
+  border-radius: 18px;
+  background: var(--line);
+  color: var(--secondary);
+}
+
+.find-field:focus-within {
+  outline: 1px solid var(--lime);
+}
+
+.find-field svg {
+  flex: none;
+}
+
+.find-field input {
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  background: transparent;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.find-field button {
+  padding: 4px;
+  background: transparent;
+  color: var(--secondary);
+  font-size: 12px;
+}
+
+.side-find {
+  flex: none;
+  margin: 0 16px 8px;
+}
+
+.find-head {
+  gap: 2px;
+}
+
+.find-head .find-field {
+  flex: 1;
+  min-width: 0;
+  margin-right: 6px;
+}
+
+.find-head .icon-btn:disabled {
+  color: var(--n500);
+}
+
+.find-count {
+  flex: none;
+  color: var(--secondary);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+mark {
+  background: transparent;
+  color: var(--lime);
+}
+
+/* 찾은 글 — 휴대폰 대화방 검색과 같은 색 */
+.msg.hit {
+  border-radius: 8px;
+  background: rgb(216 248 89 / 14%);
+  box-shadow: 0 0 0 4px rgb(216 248 89 / 14%);
+}
+
+.rooms {
+  flex: 1;
+  overflow-y: auto;
+  list-style: none;
+  margin: 0;
+  padding: 4px 0 84px; /* 아래 떠 있는 탭에 가리지 않게 */
+}
+
+.room {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  text-align: left;
+  background: transparent;
+  border-radius: 0;
+  padding: 12px 20px;
+}
+
+.room.active {
+  background: var(--surface);
+}
+
+.room-body {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr); /* 긴 이름이 목록을 옆으로 밀지 않게 */
+  gap: 4px;
+}
+
+.room-top,
+.room-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.room-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--title);
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.room-time {
+  flex: none;
+  margin-left: auto;
+  color: var(--secondary);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.4px;
+}
+
+/* 단톡 멤버 수 — 휴대폰 목록처럼 이름 바로 옆 */
+.room-count {
+  flex: none;
+  color: var(--secondary);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.room-top {
+  justify-content: flex-start;
+}
+
+.room-last {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--secondary);
+  font-size: 14px;
+}
+
+/* 휴대폰 목록 안 읽음 배지 — 라임 네모 */
+.badge {
+  flex: none;
+  min-width: 24px;
+  height: 17px;
+  padding: 0 7px;
+  border-radius: 2px;
+  background: var(--lime);
+  color: var(--on-lime);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 17px;
+  text-align: center;
+}
+
+.conv {
+  flex: 1;
+  overflow: hidden; /* 아바타 모션 무대가 위로 넘치는 부분 */
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  background: var(--bg);
+}
+
+.banner {
+  padding: 8px 20px;
+  background: var(--surface);
+  color: var(--lime);
+  font-size: 13px;
+}
+
+/* 빈 화면 — 휴대폰 빈 목록처럼 큰 픽셀 마크 */
+.empty {
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  color: var(--surface);
+  text-align: center;
+}
+
+.empty p {
+  margin: 0;
+}
+
+.empty .empty-title {
+  margin-top: 18px;
+  color: var(--text);
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.conv-head {
+  display: flex;
+  align-items: center;
+  padding: 10px 16px 10px 24px;
+  color: var(--title);
+  font-size: 19px;
+  font-weight: 700;
+  border-bottom: 0.5px solid var(--n500);
+}
+
+.handle {
+  margin-left: 8px;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.msgs {
+  flex: 1;
+  overflow-y: auto;
+  padding: 12px 24px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* 날짜 줄 — 휴대폰 채팅방과 같은 회색 알약 */
+.day {
+  display: flex;
+  justify-content: center;
+  margin: 10px 0 6px;
+}
+
+.day span {
+  padding: 6px 14px;
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 13px;
+}
+
+.msg {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.msg.mine {
+  justify-content: flex-end;
+}
+
+.msg-col {
+  min-width: 0;
+  max-width: min(70%, 520px);
+  display: flex;
+  flex-direction: column;
+}
+
+.msg.mine .msg-col {
+  align-items: flex-end;
+}
+
+.sender {
+  margin: 0 4px 4px;
+  color: var(--secondary);
+  font-size: 13px;
+}
+
+.msg-line {
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+}
+
+.msg.mine .msg-line {
+  flex-direction: row-reverse;
+}
+
+/* 휴대폰 말풍선 — 상대는 왼쪽 위, 나는 오른쪽 위 모서리가 각지다 */
+.bubble {
+  min-width: 0;
+  padding: 11px 16px;
+  border-radius: 0 8px 8px 8px;
+  background: var(--surface);
+  color: var(--title);
+  font-size: 15px;
+  line-height: 20px;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.jamo {
+  letter-spacing: -0.15em;
+}
+
+.bubble a,
+.comments a {
+  color: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.msg.mine .bubble {
+  border-radius: 8px 0 8px 8px;
+  background: var(--lime);
+  color: #000;
+}
+
+.bubble.unsupported {
+  font-style: italic;
+  color: var(--muted);
+}
+
+.meta {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  color: var(--secondary);
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.msg.mine .meta {
+  align-items: flex-end;
+}
+
+/* 휴대폰 말풍선의 안 읽음 수와 같은 모양(라임 · 11px · 굵게) */
+.unread-mark {
+  color: var(--lime);
+  font-weight: 700;
+}
+
+.fail {
+  margin-top: 4px;
+  font-size: 12px;
+  color: var(--danger);
+}
+
+.fail.soft {
+  color: var(--secondary);
+}
+
+.typing {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 0 4px;
+}
+
+.typing-dots {
+  display: flex;
+  gap: 4px;
+  padding: 10px 12px;
+  border-radius: 4px 8px 8px 8px;
+  background: var(--surface);
+}
+
+.typing-dots i {
+  width: 6px;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--secondary);
+  animation: typing-dot 1.2s linear infinite;
+}
+
+.typing-dots i:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.typing-dots i:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+@keyframes typing-dot {
+  0%,
+  34%,
+  100% {
+    opacity: 0.35;
+    transform: none;
+  }
+  17% {
+    opacity: 1;
+    transform: translateY(-3px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .typing-dots i {
+    animation: none;
+  }
+}
+
+.composer.locked {
+  padding: 18px 16px 22px;
+  text-align: center;
+  font-size: 14px;
+  color: var(--secondary);
+}
+
+/* 휴대폰 입력창(composer-bar) — 회색 막대 안에 입력 + 보내기 화살표 */
+.composer {
+  padding: 10px 16px 16px;
+}
+
+.composer-bar {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+  padding: 4px 8px 4px 6px;
+  border-radius: 4px;
+  background: var(--surface);
+}
+
+.composer textarea {
+  flex: 1;
+  resize: none;
+  padding: 10px 0;
+  background: transparent;
+  font-size: 16px;
+  line-height: 22px;
+  field-sizing: content;
+  max-height: 160px;
+}
+
+.send {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  background: transparent;
+  color: var(--lime);
+}
+
+.send:disabled {
+  opacity: 1;
+  color: var(--muted);
+}
+
+/* ── 친구 ── */
+.friends {
+  flex: 1;
+  overflow-y: auto;
+  padding-bottom: 84px; /* 아래 떠 있는 탭에 가리지 않게 */
+}
+
+/* 휴대폰 친구 탭의 내 카드 + 아래 가는 선 */
+.me-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 0 16px 12px;
+  padding: 8px 4px 16px;
+  border-bottom: 0.5px solid var(--n500);
+}
+
+.me-name {
+  color: var(--title);
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.new {
+  display: flex;
+  gap: 8px;
+  padding: 0 16px 8px;
+}
+
+.new input {
+  flex: 1;
+  min-width: 0;
+}
+
+.section {
+  margin: 14px 20px 6px;
+  color: var(--title);
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.section em {
+  font-style: normal;
+  color: var(--lime);
+}
+
+.people {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.person {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-right: 16px;
+}
+
+.person-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-align: left;
+  background: transparent;
+  border-radius: 0;
+  padding: 10px 20px;
+}
+
+.person-main:disabled {
+  opacity: 1;
+  cursor: default;
+}
+
+.person-text {
+  min-width: 0;
+  display: grid;
+  gap: 2px;
+}
+
+.person-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--title);
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.person-handle {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.small-btn {
+  padding: 6px 12px;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* 사진 · 영상 말풍선 (2026-12-01) — 원본 비율로 자리를 잡고, 누르면 크게. */
+.media {
+  display: block;
+  width: 240px;
+  max-height: 320px;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--surface);
+  cursor: pointer;
+}
+
+.media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.media .play {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  height: 100%;
+  min-height: 135px;
+  color: var(--title);
+  font-size: 28px;
+}
+
+.media .play em {
+  font-size: 13px;
+  font-style: normal;
+  color: var(--muted);
+}
+
+.bubble.file {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: 280px;
+  text-align: left;
+  font-weight: 400;
+}
+
+.bubble.file svg {
+  flex: none;
+}
+
+.bubble.file span {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.bubble.file b {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.bubble.file small {
+  font-size: 12px;
+  opacity: 0.7;
+}
+
+.viewer {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px;
+  background: rgba(0, 0, 0, 0.85);
+}
+
+.viewer img,
+.viewer video {
+  max-width: 100%;
+  max-height: 100%;
+  border-radius: 8px;
+}
+
+.attach {
+  flex: none;
+  width: 34px;
+  height: 42px;
+  padding: 0;
+  background: transparent;
+  color: var(--muted);
+  font-size: 26px;
+  line-height: 1;
+}
+
+.attach:hover:not(:disabled) {
+  color: var(--lime);
+}
+
+.media-note {
+  margin-bottom: 8px;
+  color: var(--muted);
+  font-size: 13px;
+  white-space: pre-line;
+}
+
+/* ── 이모티콘 · 답장 ── */
+.attach.on {
+  color: var(--lime);
+}
+
+.ttl-btn {
+  font-size: 20px;
+}
+
+.ttl-btn.on {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.meta .ttl {
+  color: var(--lime);
+}
+
+/* 휴대폰처럼 이모티콘은 말풍선 없이 검정 화면 위에 그대로 선다 */
+.sticker {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.sticker-deco {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.sticker-panel {
+  margin-bottom: 8px;
+  border-radius: 8px;
+  background: var(--surface);
+  overflow: hidden;
+}
+
+.sticker-tabs {
+  display: flex;
+  gap: 2px;
+  padding: 6px 8px;
+  border-bottom: 0.5px solid var(--line);
+  overflow-x: auto;
+}
+
+.sticker-tab {
+  flex: none;
+  padding: 4px 6px;
+  border-radius: 6px;
+  background: transparent;
+  line-height: 0;
+}
+
+.sticker-tab.on,
+.sticker-tab:hover {
+  background: var(--line);
+}
+
+.sticker-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
+  gap: 4px;
+  max-height: 232px;
+  padding: 8px;
+  overflow-y: auto;
+}
+
+.sticker-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 4px 6px;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--secondary);
+  font-size: 11px;
+}
+
+.sticker-cell:hover {
+  background: var(--line);
+}
+
+/* 답장 인용 — 말풍선 위쪽에 원문 한 줄 */
+.quote {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 6px;
+  padding-bottom: 6px;
+  border-bottom: 0.5px solid currentColor;
+  font-size: 13px;
+  line-height: 18px;
+  opacity: 0.7;
+}
+
+.quote span,
+.reply-bar span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 420px;
+}
+
+/* 말풍선 옆 답장 버튼 — 올려 둘 때만 */
+.reply-btn {
+  flex: none;
+  align-self: center;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 15px;
+  opacity: 0;
+}
+
+.msg-line:hover .reply-btn,
+.reply-btn:focus-visible {
+  opacity: 1;
+}
+
+.reply-btn + .reply-btn {
+  margin-left: -6px;
+}
+
+.msg.mine .reply-btn + .reply-btn {
+  margin: 0 -6px 0 0;
+}
+
+.reply-btn:hover {
+  color: var(--lime);
+}
+
+.reply-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 8px;
+  padding: 8px 12px;
+  border-left: 2px solid var(--lime);
+  background: var(--surface);
+  font-size: 13px;
+}
+
+.reply-bar div {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  color: var(--secondary);
+}
+
+.reply-bar b {
+  color: var(--title);
+}
+
+.reply-bar button {
+  flex: none;
+  background: transparent;
+  color: var(--muted);
+}
+
+/* 말풍선 아래 — 반응 칩 · 댓글 N */
+.under {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 4px;
+}
+
+.msg.mine .under {
+  justify-content: flex-end;
+}
+
+.chip {
+  padding: 2px 8px;
+  border: 0.5px solid var(--line);
+  border-radius: 4px;
+  background: var(--surface);
+  color: var(--secondary);
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.chip:hover {
+  border-color: var(--muted);
+}
+
+.chip.on {
+  border-color: var(--lime);
+  color: var(--lime);
+}
+
+.comments {
+  margin: 4px 0 0;
+  padding: 8px 12px;
+  border-left: 2px solid var(--line);
+  list-style: none;
+  font-size: 13px;
+  line-height: 18px;
+  text-align: left;
+}
+
+.comments li + li {
+  margin-top: 6px;
+}
+
+.comments b {
+  margin-right: 6px;
+  color: var(--secondary);
+}
+
+.comments span {
+  color: var(--title);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.comments time {
+  margin-left: 6px;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+/* 메시지 메뉴(⋯ · 오른쪽 클릭) */
+.menu-back {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+}
+
+.msg-menu {
+  position: fixed;
+  outline: none;
+  min-width: 180px;
+  padding: 6px;
+  border-radius: 6px;
+  background: var(--surface);
+  box-shadow: 0 8px 24px rgb(0 0 0 / 60%);
+}
+
+.msg-menu button {
+  display: block;
+  width: 100%;
+  background: transparent;
+  color: var(--title);
+  font-size: 14px;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.msg-menu button:hover,
+.msg-menu button:focus-visible {
+  background: var(--line);
+}
+
+.msg-menu button.danger {
+  color: var(--danger);
+}
+
+.msg-menu-react {
+  display: flex;
+  margin-bottom: 4px;
+  padding-bottom: 4px;
+  border-bottom: 0.5px solid var(--line);
+}
+
+.msg-menu-react button {
+  width: auto;
+  flex: 1;
+  padding: 6px 8px;
+  font-size: 18px;
+  text-align: center;
+}
+
+.msg-menu-react button.on {
+  background: var(--line);
+}
+
+.viewer-save {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+}
+
+.wordmark,
+.conv-head .handle {
+  margin-right: auto;
+}
+
+.conv-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.conv-head .handle,
+.room-muted {
+  flex: none;
+}
+
+.room-muted {
+  display: flex;
+  color: var(--secondary);
+}
+
+.banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.banner button {
+  padding: 0 4px;
+  background: transparent;
+}
+
+.avatar img {
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  object-fit: cover;
+}
+
+.me-card .small-btn {
+  margin-left: auto;
+}
+
+/* 창(단톡 만들기 · 초대 · 내 프로필 · 차단한 사람) */
+.modal {
+  width: 380px;
+  max-height: 80vh;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text);
+  color-scheme: dark;
+}
+
+.modal::backdrop {
+  background: rgb(0 0 0 / 60%);
+}
+
+.modal-body {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-height: 80vh;
+  padding: 22px;
+}
+
+.modal h2,
+.modal p {
+  margin: 0;
+}
+
+.modal h2 {
+  color: var(--title);
+  font-size: 18px;
+}
+
+.modal p {
+  font-size: 13px;
+}
+
+.modal button {
+  background: var(--line);
+}
+
+.modal button.primary {
+  background: var(--lime);
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.field {
+  width: 100%;
+  padding: 12px 14px;
+  border: 0;
+  border-radius: 4px;
+  background: var(--bg);
+  color: var(--title);
+  font: inherit;
+}
+
+.pick {
+  flex: 1;
+  min-height: 60px;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+}
+
+.pick li,
+.pick label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.pick li {
+  justify-content: space-between;
+  padding: 8px 2px;
+}
+
+.pick label {
+  flex: 1;
+  min-width: 0;
+  cursor: pointer;
+}
+
+.pick input {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  accent-color: var(--lime);
+}
+
+.photo-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.photo {
+  width: 72px;
+  height: 72px;
+  border-radius: 6px;
+  background: var(--bg);
+  object-fit: cover;
+}
+
+/* ── 아바타 모션 · 콕 찌르기 ── */
+/* 대화와 입력창 사이의 높이 0 자리 — 무대는 여기서 위로 겹쳐 선다 */
+.motion {
+  position: relative;
+  height: 0;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  pointer-events: none;
+}
+
+/* 넓은 창에서도 캐릭터가 휴대폰만 한 크기로 — 가장자리에서 걸어 들어오는 자리는 흐리게 */
+.motion-stage {
+  width: min(100%, 520px);
+  mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent);
+}
+
+.motion-stage svg,
+.poke-floor svg {
+  display: block;
+  width: 100%;
+}
+
+.poke-row {
+  background: rgb(216 248 89 / 6%);
+}
+
+.poke-mark {
+  flex: none;
+  width: 46px;
+  display: flex;
+  justify-content: center;
+  color: var(--lime);
+}
+
+.poke-tag {
+  flex: none;
+  padding: 1px 6px;
+  border-radius: 5px;
+  background: var(--lime);
+  color: var(--on-lime);
+  font-size: 10px;
+  font-weight: 500;
+}
+
+.poke-btn {
+  flex: none;
+  display: flex;
+  padding: 6px;
+  background: transparent;
+  color: var(--muted);
+}
+
+.poke-btn:hover:not(:disabled),
+.poke-btn.on {
+  color: var(--lime);
+}
+
+.poke-btn:disabled {
+  opacity: 1;
+}
+
+.poke-reacts {
+  display: grid;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.poke-reacts button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  height: 46px;
+}
+
+.poke-reacts .later {
+  height: 34px;
+  background: transparent;
+  color: var(--muted);
+}
+
+.poke-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.poke-title svg {
+  color: var(--lime);
+}
+
+.conv-head .small-btn {
+  margin-left: auto;
+}
+
+.poke-note,
+.poke-opened {
+  width: min(100% - 48px, 560px);
+  margin: 12px auto 0;
+  padding: 8px 12px;
+  font-size: 13px;
+}
+
+.poke-note {
+  border: 1px dashed rgb(216 248 89 / 45%);
+  border-radius: 8px;
+  color: var(--lime);
+}
+
+.poke-opened {
+  border: 2px solid var(--line);
+  background: #0b0b0b;
+  color: var(--secondary);
+}
+
+/* 아래에 붙고, 긴 말풍선이 넘치면 위로 올려 볼 수 있다(column-reverse 는 맨 아래가 시작 자리) */
+.poke-area {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: center;
+  overflow: hidden auto;
+}
+
+.poke-stage {
+  width: min(100%, 560px);
+}
+
+/* 말풍선 바닥이 머리 바로 위 — 무대 그림의 위쪽 60/390 은 비어 있다 */
+.poke-talk {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: -13%;
+}
+
+/* 두 캐릭터는 무대의 20% · 80% 자리에 선다 — 폭 40% 칸의 가운데가 머리 위다 */
+.poke-col {
+  width: 40%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.poke-say {
+  position: relative;
+  padding: 7px 12px;
+  border-radius: 10px;
+  background: var(--title);
+  color: var(--on-lime);
+  font-size: 14px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.poke-col.mine .poke-say {
+  background: var(--lime);
+}
+
+.poke-say.lost {
+  color: var(--muted);
+}
+
+.poke-say:last-child::after {
+  content: '';
+  position: absolute;
+  left: calc(50% - 4px);
+  bottom: -5px;
+  width: 8px;
+  height: 6px;
+  background: inherit;
+}
+
+.poke-floor {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+.poke-bar {
+  align-items: center;
+}
+
+.poke-bar .send {
+  width: auto;
+  padding: 0 10px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.poke-bar input {
+  flex: 1;
+  padding: 10px 8px;
+  background: transparent;
+  font-size: 16px;
+}
+
+/* ── 라임이 (일정 잡아주기) ── */
+/* 꺼져 있으면 흐리게 — 켜면 제 색 */
+.lime-btn:not(.on) svg {
+  filter: grayscale(1);
+  opacity: 0.5;
+}
+
+.lime-card {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  margin: 8px 16px 0;
+  padding: 12px 14px;
+  border-radius: 6px;
+  background: var(--surface);
+}
+
+.lime-card > svg {
+  flex: none;
+}
+
+.lime-card > div:not(.lime-actions) {
+  flex: 1 1 260px;
+  min-width: 0;
+}
+
+.lime-card > div > p {
+  margin: 0;
+  color: var(--title);
+  font-size: 15px;
+  word-break: keep-all;
+}
+
+.lime-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.lime-pills span {
+  padding: 3px 8px;
+  border-radius: 4px;
+  background: var(--line);
+  color: var(--text);
+  font-size: 13px;
+}
+
+.lime-card > div > .lime-clash {
+  margin-top: 8px;
+  color: #f0a8a8; /* 휴대폰 카드의 겹침 색 */
+  font-size: 13px;
+}
+
+.lime-actions {
+  display: flex;
+  gap: 8px;
+  margin-left: auto;
+}
+
+.lime-actions button:not(.primary) {
+  background: var(--line);
+}
+
+.labeled {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  color: var(--secondary);
+  font-size: 13px;
+}
+
+.labeled .field {
+  font-size: 15px;
+}
+
+.events li > :first-child {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  min-width: 0;
+  padding: 6px 8px;
+  background: transparent;
+  text-align: left;
+}
+
+.events b {
+  color: var(--title);
+}
+
+.events span {
+  color: var(--secondary);
+  font-size: 13px;
+}
+
+.events li > button:first-child:hover b {
+  text-decoration: underline;
+}
+
+/* ── 번역 · 파일 모아보기 ── */
+.icon-btn.on {
+  color: var(--lime);
+}
+
+.msg-menu button.on {
+  color: var(--lime);
+}
+
+.seg {
+  display: flex;
+  gap: 6px;
+}
+
+.seg button {
+  padding: 7px 12px;
+  font-size: 13px;
+}
+
+.seg button[aria-pressed='true'] {
+  background: var(--lime);
+  color: var(--on-lime);
+}
+
+.files {
+  flex: 1;
+  min-height: 160px;
+  overflow-y: auto;
+}
+
+.files h3 {
+  margin: 12px 0 6px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.modal .file-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 8px;
+  background: transparent;
+  text-align: left;
+}
+
+.modal .file-row:hover:not(:disabled) {
+  background: var(--line);
+}
+
+.file-row > span:last-child {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.file-row b {
+  overflow: hidden;
+  font-size: 14px;
+  font-weight: 500;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.file-row small {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.thumb {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 4px;
+  background: var(--line);
+  overflow: hidden;
+}
+
+.thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ── 친구 · 연락처 카드 ── */
+.bubble.card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 260px;
+  font-weight: 400;
+  text-align: left;
+  white-space: normal;
+}
+
+/* 내 카드 — 누를 수 없을 뿐 흐리지 않다. */
+.bubble.card:disabled {
+  opacity: 1;
+}
+
+.card-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.card-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.card-name {
+  overflow: hidden;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.bubble.card small,
+.card-foot {
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 17px;
+  opacity: 0.7;
+}
+
+.card-foot {
+  padding-top: 8px;
+  border-top: 1px solid color-mix(in srgb, currentColor 25%, transparent);
+}
+
+.card-glyph {
+  font-size: 24px;
+}
